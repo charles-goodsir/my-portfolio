@@ -110,7 +110,7 @@ function GrcAssessor() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               Each level is a fictional company with a scope, a data room of its
               own policies and evidence, and a sealed answer key. I play the

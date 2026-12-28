@@ -78,7 +78,7 @@ function SecureAzureLandingZone() {
 
         {/* Project Header */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <h1 className="text-4xl font-bold text-ink">
               Secure Azure Landing Zone
             </h1>
@@ -135,7 +135,7 @@ function SecureAzureLandingZone() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               Everything in the AppSec Homelab was stood up by hand, then
               wrapped in CI/CD afterwards. For this one I built the pipeline

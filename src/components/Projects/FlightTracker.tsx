@@ -29,7 +29,7 @@ function FlightTracker() {
 
         {/* Project Header */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <h1 className="text-4xl font-bold text-ink">Flight Tracker</h1>
             <span className="inline-block bg-success/10 text-success px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
               Complete
@@ -84,7 +84,7 @@ function FlightTracker() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               Flight Tracker is a Python script that runs on a cron job every 3
               hours on an AWS Lightsail VM, checks a flight API for status
