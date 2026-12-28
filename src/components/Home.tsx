@@ -21,9 +21,9 @@ function Home() {
           Application Engineer · Moving into DevSecOps and AppSec
         </p>
         <p className="text-base text-ink-muted mb-6 max-w-[55ch]">
-          I come from full-stack development. In my own projects I build CI/CD
-          pipelines with security gates, SAST and DAST, and fix the application
-          security issues they find.
+          I work on enterprise systems for councils at Datacom. In my own
+          projects I build CI/CD pipelines with security gates, SAST and DAST,
+          and fix the application security issues they find.
         </p>
         <ul className="text-sm text-ink-muted space-y-1 mb-10">
           <li>

@@ -64,20 +64,16 @@ function Detour() {
 
           {/* Technologies */}
           <div className="flex flex-wrap gap-3 mb-8">
-            {[
-              'React Native',
-              'TypeScript',
-              'Firebase',
-              'Google Maps API',
-              'Expo',
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="border border-line bg-sunken text-ink-muted px-3 py-1.5 rounded-md font-mono text-xs"
-              >
-                {tech}
-              </span>
-            ))}
+            {['React Native', 'TypeScript', 'Supabase', 'PostGIS', 'Expo'].map(
+              (tech) => (
+                <span
+                  key={tech}
+                  className="border border-line bg-sunken text-ink-muted px-3 py-1.5 rounded-md font-mono text-xs"
+                >
+                  {tech}
+                </span>
+              ),
+            )}
           </div>
 
           {/* Project Links */}
@@ -106,10 +102,10 @@ function Detour() {
               submission.
             </p>
             <p className="text-ink-muted">
-              Google Maps API handles search, location, and routing; Firebase
-              handles auth and stores each user's saved places and routes. The
-              repo is private, so the App Store listing and this page are what's
-              public.
+              Supabase handles auth and stores each user's saved places and
+              routes, with row-level security policies restricting each user to
+              their own data. The repo is private, so the App Store listing and
+              this page are what's public.
             </p>
           </div>
         </div>

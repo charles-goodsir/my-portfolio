@@ -2,7 +2,7 @@ Charles Goodsir
 [goodsirces@gmail.com](mailto:goodsirces@gmail.com) • [LinkedIn](https://www.linkedin.com/in/charles-goodsir-430b0b254/) • [GitHub](https://github.com/charles-goodsir) • [charlesgoodsir.com](https://charlesgoodsir.com/) • Auckland, NZ
 
 PROFESSIONAL SUMMARY
-Application engineer with 5+ years delivering enterprise CRM/ERP systems for NZ and AU councils, now moving into application security and DevOps. I built a gated CI/CD security pipeline around a vulnerable-by-design app, and a Terraform-managed Azure landing zone that only deploys through a scanned, approved plan. Security+ certified, PortSwigger SQLi and XSS paths complete. Targeting roles in Australia, the UK and New Zealand, or remote from Auckland.
+Application engineer with 5+ years delivering enterprise CRM/ERP systems for NZ and AU councils, now moving into application security and DevOps. I built a gated CI/CD security pipeline around a vulnerable-by-design app, and a Terraform-managed Azure landing zone that only deploys through a scanned, approved plan. Security+ certified, PortSwigger SQLi and XSS paths complete except 5 labs. Targeting roles in Australia, the UK and New Zealand, or remote from Auckland.
 
 CORE COMPETENCIES
 Application Security · Secure CI/CD Pipelines · SAST / DAST / SCA · Terraform & Azure · Vulnerability Remediation · Burp Suite & OWASP Top 10 · Risk Assessment (NIST CSF 2.0)
@@ -55,8 +55,8 @@ Secure Azure Landing Zone | [github.com/charles-goodsir/secure-azure-landing-zon
 Terraform, Azure, Azure DevOps, Trivy, OIDC
 
 PortSwigger Web Security Academy | Burp Suite Community | In Progress
-• SQL injection and XSS paths complete, including blind SQLi (with Python solver scripts), AngularJS
-  sandbox escapes and CSP bypasses.
+• SQL injection and XSS paths complete except 5 labs (3 need Burp Pro), including blind SQLi (with
+  Python solver scripts), AngularJS sandbox escapes and CSP bypasses.
 • Authentication in progress; JWT, access control, CSRF and SSRF next.
 Burp Suite, Python
 

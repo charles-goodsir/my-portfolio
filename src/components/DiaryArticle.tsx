@@ -148,6 +148,11 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
               >
                 <h4 className="bg-sunken px-4 py-2.5 text-sm font-semibold text-ink border-b border-line">
                   {lab.title}
+                  {lab.status === 'blocked' && (
+                    <span className="ml-2 inline-block bg-warn/10 text-warn px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
+                      Not solved
+                    </span>
+                  )}
                 </h4>
                 <div className="px-4 py-3 space-y-3">
                   <ul className="space-y-1.5">

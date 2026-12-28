@@ -29,7 +29,7 @@ export const owaspTop10: OwaspRisk[] = [
       "Gave the Admin role its own endpoints with no approve or pay permissions, so an admin calling approve gets a 403. Changing someone's manager is tested end to end: the old manager gets a 404 on the claim and the new one can approve it",
       'Moved the expense claims roles into Entra ID as app roles assigned on the enterprise app, with assignment required, so nobody inside the app, Admin included, can change their own role',
       "Found that my own unassigned account could still get a token for the expense claims API, because Entra checks assignment on the app you sign in to and the web app didn't require it. Fixed it twice: the web app now requires assignment, and the API rejects any token with no roles before it creates a user",
-      'Attacked the deployed expense claims app with real Entra tokens for each user: 28 access control attacks, including IDOR on claims and receipts, self-approval, smuggled status fields, double payment and forged tokens. All 28 were refused, after I checked the script reported a planted IDOR',
+      'Attacked the deployed expense claims app with real Entra tokens for each user: 24 access control attacks, including IDOR on claims and receipts, self-approval, smuggled status fields, double payment and forged tokens, plus 4 legitimate actions that had to work. All 24 attacks were refused, after I checked the script reported a planted IDOR',
       'Opened a PR adding an Azure Policy assignment through the expense claims pipeline. The plan went green with one to add, and the apply failed with a 403, because the pipeline identity is Contributor and cannot write Microsoft.Authorization. The thing that builds the environment cannot switch off its own guardrails',
       'Gave the personal ops dashboard its own Postgres role, dashboard_ro, with SELECT on four tables. On the live box an INSERT, a DELETE and a read of the rules table were each refused. RESET ROLE does not undo the role but SET ROLE to my own login user does, which I accepted because the dashboard runs fixed queries, and recorded it in an ADR',
       'Stored the pending-charge description masked and gave the dashboard role a column grant that leaves it out. My first attack test ran as the table owner, so it could not show that a query reading the description fails for the role the page runs as. I added a test that runs the meter query as dashboard_ro and gets permission denied',
@@ -66,7 +66,7 @@ export const owaspTop10: OwaspRisk[] = [
         entryId: 'secure-expense-claims-entry-27-assignment-required-wasnt',
       },
       {
-        label: 'Expense claims: 28 access control attacks with real tokens',
+        label: 'Expense claims: access control attacks with real tokens',
         entryId: 'secure-expense-claims-entry-29-twenty-eight-attacks',
       },
       {

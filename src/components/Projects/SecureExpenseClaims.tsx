@@ -8,11 +8,11 @@ import driftImg from '../../assets/SecureExpenseClaims/SEC49.webp'
 const images = [
   {
     src: attacksImg,
-    alt: 'Terminal output of the attack script listing 28 access control attacks, each marked PASS with the status code the app returned',
+    alt: 'Terminal output of the attack script listing 28 access control checks, each marked PASS with the status code the app returned',
     width: 1372,
     height: 1142,
     caption:
-      'The attack script against the deployed app with real Entra tokens. All 28 attacks were refused with the status code written down before the run.',
+      'The attack script against the deployed app with real Entra tokens. 24 attacks were refused and 4 legitimate actions worked, each with the status code written down before the run.',
   },
   {
     src: devHeadersImg,
@@ -230,8 +230,8 @@ function SecureExpenseClaims() {
               app with no secret
             </li>
             <li>
-              • An attack script that tries 28 access control attacks with real
-              tokens. It caught a planted IDOR, and all 28 were refused in Azure
+              • An attack script that tries 24 access control attacks with real
+              tokens. It caught a planted IDOR, and all 24 were refused in Azure
             </li>
             <li>
               • Eight Azure Policy guardrails on the resource group that the

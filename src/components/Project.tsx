@@ -30,7 +30,7 @@ const securityProjects: Project[] = [
     id: 'secure-expense-claims',
     title: 'Secure Expense Claims',
     description:
-      'An expense claims app on Azure, built from a STRIDE threat model, then hardened, attacked and monitored. Finished, with the threat model, CI with required checks, the claims workflow with access control and audited approvals, a Terraform deployment to Azure behind an approval gate, Entra ID sign-in, 28 access control attacks against the deployed app (all refused), Azure Policy guardrails, and receipt downloads that fail closed on a Defender malware scan, and two Sentinel detections on the audit trail',
+      'An expense claims app on Azure, built from a STRIDE threat model, then hardened, attacked and monitored. Finished, with the threat model, CI with required checks, the claims workflow with access control and audited approvals, a Terraform deployment to Azure behind an approval gate, Entra ID sign-in, 24 access control attacks against the deployed app (all refused), Azure Policy guardrails, and receipt downloads that fail closed on a Defender malware scan, and two Sentinel detections on the audit trail',
     technologies: [
       '.NET 10',
       'React',
@@ -104,22 +104,20 @@ const earlierProjects: Project[] = [
     title: 'Detour',
     description:
       'A mobile app for discovering local attractions and creating custom routes',
-    technologies: ['React Native', 'TypeScript', 'Supabase', 'Apple Maps API'],
+    technologies: ['React Native', 'TypeScript', 'Supabase', 'PostGIS'],
   },
   {
     id: 'finance-tracker',
     title: 'Finance Tracker 2.0',
     description:
-      'A personal finance app with a FastAPI backend on AWS Lambda and automated transaction tracking',
+      'A macOS desktop app that imports and categorises bank transactions, with a FastAPI backend on AWS Lambda',
     technologies: [
       'Python',
+      'PyQt6',
       'FastAPI',
       'AWS Lambda',
       'DynamoDB',
-      'JavaScript',
-      'Progressive Web App',
       'Telegram Bot API',
-      'Serverless',
     ],
   },
   {

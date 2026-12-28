@@ -207,7 +207,7 @@ function SecureAzureLandingZone() {
             </div>
             <div>
               <h3 className="text-lg font-semibold text-ink mb-3">
-                Infrastructure (live in salz-rg)
+                Infrastructure
               </h3>
               <ul className="space-y-2 text-ink-muted">
                 <li>
