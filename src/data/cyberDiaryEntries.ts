@@ -50,6 +50,47 @@ export const claudeProjects = new Set(['Personal Ops Platform', 'GRC Lite'])
  */
 export const cyberDiaryEntries: DiaryEntry[] = [
   {
+    id: 'portfolio-site-entry-5-security-patch-stuck-behind-a-version-conflict',
+    date: '2026-12-28',
+    category: 'Portfolio Site',
+    title: 'A security patch stuck behind a 3D library',
+    workedOn: [
+      'Found that every Dependabot PR since 12 November had failed CI, and why',
+      'Cleared two critical advisories and the version conflict that was blocking the updates',
+    ],
+    body: [
+      "I asked Claude to review this whole site, and the finding that mattered most wasn't about the design. Every Dependabot PR since 12 November had failed CI, eight in a row. Minor and patch updates share one PR and merge on their own when the checks pass. These never passed, so nothing had been updated in six weeks.",
+      "Six of the eight failed on the same line. The PR moved three, the 3D library behind the CTF map, to 0.187, and postprocessing 6.39.5 only accepts versions below that. npm ci stopped there, so lint, tests and the audit never ran. The same PR also carried Vite updates. From 19 November it held 8.3.8, and on 16 December a critical advisory came out for the version I was on, fixed in 8.3.7. The patch was already sitting in a PR that couldn't install.",
+      'The other two failures were the audit gate doing its job. Those PRs only touched GitHub Actions, but npm audit found critical advisories in packages already on main. My exposure was small: the Vite one needs a dev server open to the network, the cross-spawn one only affects Windows, and the live site is static files. But main itself never went red, because CI only runs on a PR or a push and there had been no push since 12 November.',
+      "Claude made the fix on a branch. npm audit fix cleared the advisories. A postprocessing release from 1 November already accepts three 0.187, but it is a dependency of a dependency and the Dependabot PRs never moved it, so Claude updated it separately. The audit is back to 0, and three 0.187 now installs in a test copy. What I haven't fixed is the silence: if the group gets stuck again, nothing tells me except the PR itself.",
+      'Grouping updates means one package that will not install holds back every patch beside it. Automatic patching needs something that notices when it stops, because a failed update PR looks a lot like one that is waiting its turn.',
+    ],
+    codeSnippets: [
+      {
+        label: 'Why six of the PRs could not install (CI log)',
+        code: 'npm error code ERESOLVE\nnpm error Found: three@0.187.0\nnpm error peer three@">= 0.168.0 < 0.187.0" from postprocessing@6.39.5',
+      },
+    ],
+    tools: ['Dependabot', 'npm audit', 'GitHub Actions', 'Claude Code'],
+    tags: [
+      'Portfolio Site',
+      'supply chain',
+      'Dependabot',
+      'patch management',
+      'CI/CD pipeline',
+    ],
+    links: [
+      {
+        label: 'Vite advisory GHSA-p4f5-76q4-ffq7',
+        url: 'https://github.com/advisories/GHSA-p4f5-76q4-ffq7',
+      },
+      {
+        label: 'cross-spawn advisory GHSA-ghv9-86vm-4v8m',
+        url: 'https://github.com/advisories/GHSA-ghv9-86vm-4v8m',
+      },
+    ],
+  },
+  {
     id: 'personal-ops-platform-entry-14-learning-iso-27001-with-a-message-that-admits-the-gaps',
     date: '2026-11-12',
     category: 'Personal Ops Platform',

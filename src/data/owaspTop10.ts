@@ -223,6 +223,7 @@ export const owaspTop10: OwaspRisk[] = [
       'Set Dependabot up with a 7 day cooldown and no auto-merge. It moved my image from Node 24 to Node 25 before I had written an ignore rule, so I pinned the Node 24 digest back and added rules for the node image, Node types and the pre-1.0 Ollama image',
       'Built a release workflow for the personal ops image with no third party actions: Trivy and cosign are downloaded at pinned versions and checked against pinned checksums. The scan found 14 fixable high or critical findings in my own base image, 7 in the bundled npm and 7 in a Debian package, and the final image now reports none',
       "Signed each image with keyless cosign and made the mini PC verify the signature against my release workflow on main, by digest, before it deploys. An image with no signature and one signed by Sigstore's own identity were both refused, and a failed health check rolls back to the previous image",
+      "Found this portfolio's grouped Dependabot PR had failed CI every week since 12 November: one version conflict stopped npm ci, which held back a Vite release with the fix for a critical advisory. Cleared the conflict and the advisories, and the audit is back to 0",
     ],
     next: ['Generate an SBOM for the app'],
     tools: ['Dependabot', 'Trivy', 'gitleaks', 'NuGet audit', 'cosign'],
@@ -251,6 +252,11 @@ export const owaspTop10: OwaspRisk[] = [
       {
         label: 'Portfolio: splitting Dependabot majors from auto-merge',
         entryId: 'portfolio-site-entry-2-rulesets-signing-dependabot',
+      },
+      {
+        label: 'Portfolio: a security patch stuck behind a version conflict',
+        entryId:
+          'portfolio-site-entry-5-security-patch-stuck-behind-a-version-conflict',
       },
       {
         label: 'Expense claims: NuGet audit and checksum-verified Trivy',
