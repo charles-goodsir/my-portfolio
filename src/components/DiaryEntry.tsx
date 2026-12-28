@@ -23,7 +23,7 @@ function DiaryEntry() {
       >
         ← {entry.category}
       </Link>
-      <DiaryArticle entry={entry} titleAs="h1" />
+      <DiaryArticle entry={entry} />
       {(previous || next) && (
         <nav aria-label="More entries" className="mt-8 grid grid-cols-2 gap-4">
           {previous && (

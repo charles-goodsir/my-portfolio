@@ -50,7 +50,8 @@ const covers = [
   'bg-zinc-700',
 ]
 
-// Shown on hover/focus over a book and as the notebook page intro.
+// Shown on hover/focus over a book (always on touch screens) and as the
+// notebook page intro.
 const descriptions: Record<string, string> = {
   'Secure Azure Landing Zone':
     'Terraform on Azure, shipped through a gated pipeline',
@@ -108,7 +109,7 @@ function Shelf({ items }: { items: IndexedNotebook[] }) {
             <span
               id={`notebook-desc-${i}`}
               role="tooltip"
-              className="pointer-events-none absolute left-0 right-0 top-full z-10 mt-4 bg-card border border-line rounded-lg shadow-card px-3 py-2 text-sm text-ink-muted leading-snug opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible motion-safe:transition-opacity duration-200"
+              className="pointer-events-none absolute left-0 right-0 top-full z-10 mt-4 bg-card border border-line rounded-lg shadow-card px-3 py-2 text-sm text-ink-muted leading-snug opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible motion-safe:transition-opacity duration-200 pointer-coarse:visible pointer-coarse:static pointer-coarse:block pointer-coarse:border-0 pointer-coarse:bg-transparent pointer-coarse:p-0 pointer-coarse:opacity-100 pointer-coarse:shadow-none"
             >
               {descriptions[n.name]}
             </span>

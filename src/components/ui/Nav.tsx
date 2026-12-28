@@ -56,7 +56,7 @@ function Nav() {
 
         <button
           type="button"
-          className="md:hidden text-ink-muted hover:text-primary"
+          className="md:hidden -m-3 min-h-11 min-w-11 p-3 text-ink-muted hover:text-primary"
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((v) => !v)}
@@ -68,14 +68,14 @@ function Nav() {
       {open && (
         <nav
           id={menuId}
-          className="md:hidden border-t border-line px-4 pb-4 pt-2 flex flex-col space-y-3"
+          className="md:hidden border-t border-line px-4 py-2 flex flex-col"
         >
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
-              className={linkClass}
+              className={(state) => `py-2.5 ${linkClass(state)}`}
             >
               {item.label}
             </NavLink>

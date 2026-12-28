@@ -4,8 +4,6 @@ import { formatDate, resolveScreenshot, scriptMap } from './diaryAssets'
 
 interface DiaryArticleProps {
   entry: DiaryEntry
-  /** Heading level for the entry title. 'h1' on the standalone entry page. */
-  titleAs?: 'h1' | 'h3'
 }
 
 function FeaturedFile({
@@ -46,8 +44,7 @@ function FeaturedFile({
   )
 }
 
-function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
-  const Title = titleAs
+function DiaryArticle({ entry }: DiaryArticleProps) {
   return (
     <article
       id={entry.id}
@@ -60,7 +57,7 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
         >
           {formatDate(entry.date)}
         </time>
-        <Title className="text-xl font-bold text-ink mt-1">{entry.title}</Title>
+        <h1 className="text-xl font-bold text-ink mt-1">{entry.title}</h1>
         <span className="inline-block mt-2 bg-primary/10 text-primary px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
           {entry.category}
         </span>
@@ -75,9 +72,9 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
         {/* On project entries the bullets repeat the body; lab entries use them as a summary. */}
         {((entry.labs?.length ?? 0) > 0 || entry.body.length === 0) && (
           <div>
-            <h4 className="text-sm font-semibold text-ink uppercase tracking-wide mb-2">
+            <h2 className="text-sm font-semibold text-ink uppercase tracking-wide mb-2">
               What I worked on
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               {entry.workedOn.map((item) => (
                 <li
@@ -125,12 +122,12 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
         {entry.screenshots && entry.screenshots.length > 0 && (
           <div className="space-y-3">
             {entry.screenshots.map(
-              (screenshot) =>
+              (screenshot, index, all) =>
                 resolveScreenshot(screenshot) && (
                   <img
                     key={screenshot}
                     src={resolveScreenshot(screenshot)}
-                    alt={`${entry.title} screenshot`}
+                    alt={`Screenshot ${index + 1} of ${all.length} for “${entry.title}”`}
                     loading="lazy"
                     decoding="async"
                     className="rounded border border-line w-full h-auto"
@@ -146,14 +143,14 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
                 key={`${entry.id}-lab-${index}`}
                 className="border border-line rounded-lg overflow-hidden"
               >
-                <h4 className="bg-sunken px-4 py-2.5 text-sm font-semibold text-ink border-b border-line">
+                <h2 className="bg-sunken px-4 py-2.5 text-sm font-semibold text-ink border-b border-line">
                   {lab.title}
                   {lab.status === 'blocked' && (
                     <span className="ml-2 inline-block bg-warn/10 text-warn px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
                       Not solved
                     </span>
                   )}
-                </h4>
+                </h2>
                 <div className="px-4 py-3 space-y-3">
                   <ul className="space-y-1.5">
                     {lab.notes.map((note, noteIndex) => (
@@ -183,12 +180,12 @@ function DiaryArticle({ entry, titleAs = 'h3' }: DiaryArticleProps) {
                       </p>
                       <div className="space-y-3">
                         {lab.screenshots.map(
-                          (shot) =>
+                          (shot, shotIndex, all) =>
                             resolveScreenshot(shot) && (
                               <img
                                 key={shot}
                                 src={resolveScreenshot(shot)}
-                                alt={lab.title}
+                                alt={`Screenshot ${shotIndex + 1} of ${all.length} for ${lab.title}`}
                                 loading="lazy"
                                 decoding="async"
                                 className="w-full h-auto rounded"

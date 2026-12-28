@@ -391,7 +391,7 @@ function FinanceTracker() {
               <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
                 <ScreenshotFigure
                   src={Accounts_2}
-                  alt="Second Accounts Screenshot"
+                  alt="Accounts page scrolled down to the credit card and account balances"
                   width={1400}
                   height={949}
                 />

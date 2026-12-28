@@ -32,8 +32,8 @@
   /* accent hues */
   --color-primary: #0f766e;
   --color-on-primary: #ffffff;
-  --color-success: #16a34a;
-  --color-warn: #d97706;
+  --color-success: #166534;
+  --color-warn: #92400e;
 
   /* semantic surfaces + text — LIGHT */
   --color-page: #f8fafc;
@@ -48,6 +48,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --color-primary: #2dd4bf;
+    --color-on-primary: #042f2e;
     --color-success: #4ade80;
     --color-warn: #fbbf24;
 
