@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import ScreenshotFigure from '../ui/ScreenshotFigure'
 import pipelineGreenImg from '../../assets/SecureAzureLandingZone/SALZ12.webp'
-import trivyReportImg from '../../assets/SecureAzureLandingZone/SALZ14.webp'
+import trivyReportImg from '../../assets/SecureAzureLandingZone/SALZ23.webp'
 import activityLogImg from '../../assets/SecureAzureLandingZone/SALZ13.webp'
 import validateImg from '../../assets/SecureAzureLandingZone/SALZ4.webp'
 
@@ -43,7 +43,7 @@ const images = [
   },
   {
     src: validateImg,
-    alt: 'Azure DevOps pipeline run showing the Validate stage passing end to end',
+    alt: 'Pipeline YAML for the Validate stage: install Terraform, format check, init and validate',
     width: 1592,
     height: 1090,
     caption:
@@ -160,6 +160,23 @@ function SecureAzureLandingZone() {
               commit I pushed at <code>main</code> by accident, and reading a
               plan before approving it caught two changes I hadn&apos;t made.
             </p>
+          </div>
+        </div>
+
+        {/* Proof */}
+        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
+          <h2 className="text-2xl font-bold text-ink mb-6">Proof</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {images.map((image) => (
+              <ScreenshotFigure
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                caption={image.caption}
+              />
+            ))}
           </div>
         </div>
 
@@ -292,33 +309,17 @@ function SecureAzureLandingZone() {
         </div>
 
         {/* Status */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Status</h2>
-          <p className="text-ink-muted">
-            Complete. Before using this in production I&apos;d add a second
-            reviewer on PRs, a self-hosted agent inside the VNet for any
-            data-plane work, nightly drift checks with alerting, variables for
-            names and region, and signature verification for the Trivy and
-            Terraform downloads, whose checksums currently come from the same
-            place as the binaries.
-          </p>
-        </div>
-
-        {/* Screenshots */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Screenshots</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {images.map((image) => (
-              <ScreenshotFigure
-                key={image.src}
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                caption={image.caption}
-              />
-            ))}
-          </div>
+          <h2 className="text-2xl font-bold text-ink mb-6">
+            What I&apos;d Change for Production
+          </h2>
+          <p className="text-ink-muted">
+            Before using this in production I&apos;d add a second reviewer on
+            PRs, a self-hosted agent inside the VNet for any data-plane work,
+            nightly drift checks with alerting, variables for names and region,
+            and signature verification for the Trivy and Terraform downloads,
+            whose checksums currently come from the same place as the binaries.
+          </p>
         </div>
       </div>
     </section>

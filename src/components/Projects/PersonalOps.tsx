@@ -147,6 +147,22 @@ function PersonalOps() {
         </div>
 
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
+          <h2 className="text-2xl font-bold text-ink mb-6">Proof</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {images.map((image) => (
+              <ScreenshotFigure
+                key={image.src}
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                caption={image.caption}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
           <h2 className="text-2xl font-bold text-ink mb-6">
             What&apos;s Built So Far
           </h2>
@@ -215,22 +231,6 @@ function PersonalOps() {
             tokens can be revoked and it would mean a reinstall. That decision
             is written down in the repo.
           </p>
-        </div>
-
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mt-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Screenshots</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {images.map((image) => (
-              <ScreenshotFigure
-                key={image.src}
-                src={image.src}
-                alt={image.alt}
-                width={image.width}
-                height={image.height}
-                caption={image.caption}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </section>
