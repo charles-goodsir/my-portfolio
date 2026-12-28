@@ -1,6 +1,7 @@
 import { Fragment } from 'react'
 import type { DiaryEntry } from '../data/cyberDiaryEntries'
-import { formatDate, resolveScreenshot, scriptMap } from './diaryAssets'
+import { formatDate } from '../formatDate'
+import { resolveScreenshot, scriptMap } from './diaryAssets'
 
 interface DiaryArticleProps {
   entry: DiaryEntry
@@ -44,6 +45,28 @@ function FeaturedFile({
   )
 }
 
+/** Opens the full-size image in a new tab, where a phone can pinch to zoom. */
+function Screenshot({ path, alt }: { path: string; alt: string }) {
+  const src = resolveScreenshot(path)
+  if (!src) return null
+  return (
+    <a
+      href={src}
+      target="_blank"
+      rel="noopener"
+      className="block cursor-zoom-in"
+    >
+      <img
+        src={src}
+        alt={`${alt} (opens full size)`}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full rounded border border-line"
+      />
+    </a>
+  )
+}
+
 function DiaryArticle({ entry }: DiaryArticleProps) {
   return (
     <article
@@ -77,11 +100,8 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
             </h2>
             <ul className="space-y-1.5">
               {entry.workedOn.map((item) => (
-                <li
-                  key={item}
-                  className="text-ink-muted text-sm flex items-start"
-                >
-                  <span className="text-primary mr-2 mt-0.5 shrink-0">•</span>
+                <li key={item} className="text-ink-muted flex items-start">
+                  <span className="text-primary mr-2 shrink-0">•</span>
                   {item}
                 </li>
               ))}
@@ -93,9 +113,7 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
           <div className="space-y-3">
             {entry.body.map((paragraph, index) => (
               <Fragment key={`${entry.id}-body-${index}`}>
-                <p className="text-ink-muted text-sm leading-relaxed">
-                  {paragraph}
-                </p>
+                <p className="text-ink-muted leading-relaxed">{paragraph}</p>
                 {entry.featuredFile?.afterParagraph === index && (
                   <FeaturedFile file={entry.featuredFile} />
                 )}
@@ -111,7 +129,7 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                 <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-1.5">
                   {snippet.label}
                 </p>
-                <pre className="bg-slate-900 text-slate-100 text-xs rounded p-3 overflow-x-auto whitespace-pre font-mono leading-relaxed">
+                <pre className="bg-slate-900 text-slate-100 text-sm rounded p-3 overflow-x-auto whitespace-pre font-mono leading-relaxed">
                   <code>{snippet.code}</code>
                 </pre>
               </div>
@@ -121,19 +139,13 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
 
         {entry.screenshots && entry.screenshots.length > 0 && (
           <div className="space-y-3">
-            {entry.screenshots.map(
-              (screenshot, index, all) =>
-                resolveScreenshot(screenshot) && (
-                  <img
-                    key={screenshot}
-                    src={resolveScreenshot(screenshot)}
-                    alt={`Screenshot ${index + 1} of ${all.length} for “${entry.title}”`}
-                    loading="lazy"
-                    decoding="async"
-                    className="rounded border border-line w-full h-auto"
-                  />
-                ),
-            )}
+            {entry.screenshots.map((screenshot, index, all) => (
+              <Screenshot
+                key={screenshot}
+                path={screenshot}
+                alt={`Screenshot ${index + 1} of ${all.length} for “${entry.title}”`}
+              />
+            ))}
           </div>
         )}
         {entry.labs && entry.labs.length > 0 && (
@@ -156,11 +168,9 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                     {lab.notes.map((note, noteIndex) => (
                       <li
                         key={`${entry.id}-lab-${index}-note-${noteIndex}`}
-                        className="text-ink-muted text-sm flex items-start"
+                        className="text-ink-muted flex items-start"
                       >
-                        <span className="text-primary mr-2 mt-0.5 shrink-0">
-                          •
-                        </span>
+                        <span className="text-primary mr-2 shrink-0">•</span>
                         {note}
                       </li>
                     ))}
@@ -169,7 +179,7 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                     <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-1.5">
                       Solution
                     </p>
-                    <pre className="bg-slate-900 text-slate-100 text-xs rounded p-3 overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
+                    <pre className="bg-slate-900 text-slate-100 text-sm rounded p-3 overflow-x-auto whitespace-pre-wrap font-mono leading-relaxed">
                       {lab.solution}
                     </pre>
                   </div>
@@ -179,19 +189,13 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                         Screenshot
                       </p>
                       <div className="space-y-3">
-                        {lab.screenshots.map(
-                          (shot, shotIndex, all) =>
-                            resolveScreenshot(shot) && (
-                              <img
-                                key={shot}
-                                src={resolveScreenshot(shot)}
-                                alt={`Screenshot ${shotIndex + 1} of ${all.length} for ${lab.title}`}
-                                loading="lazy"
-                                decoding="async"
-                                className="w-full h-auto rounded"
-                              />
-                            ),
-                        )}
+                        {lab.screenshots.map((shot, shotIndex, all) => (
+                          <Screenshot
+                            key={shot}
+                            path={shot}
+                            alt={`Screenshot ${shotIndex + 1} of ${all.length} for ${lab.title}`}
+                          />
+                        ))}
                       </div>
                     </div>
                   )}
@@ -200,7 +204,7 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                       <p className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-1.5">
                         Script
                       </p>
-                      <pre className="bg-slate-900 text-slate-100 text-xs rounded p-3 overflow-x-auto whitespace-pre font-mono leading-relaxed">
+                      <pre className="bg-slate-900 text-slate-100 text-sm rounded p-3 overflow-x-auto whitespace-pre font-mono leading-relaxed">
                         <code>{scriptMap[lab.script]}</code>
                       </pre>
                     </div>
