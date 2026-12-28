@@ -1872,7 +1872,7 @@ k.shah,IT lead,Left 2026-02-27,Enabled,2026-03-02,Yes`,
     body: [
       "The sign-in and terraform init block had been copied into Plan, Apply and the weekly drift check. I moved it into one template, templates/terraform-azure.yml. It can't be a template that only signs in, because environment variables end with each step, and the OIDC token only exists inside the task that requested it. So the template owns the whole task (sign in, init, then run whatever command the caller passes in), and each pipeline passes its own: plan, apply, or the drift check's exit-code handling. 74 lines became 12, plus the template.",
       "Before committing, I'd spelled parameters as paremters in three places. All three would have failed the pipeline loudly, but fixing them first was cheaper.",
-      "The testing was the interesting part, because no single run covered all of it. The PR run tested the template through Plan, which showed No changes. It didn't touch the drift pipeline's file, so I ran that by hand against my branch, and it was green. And because PR runs skip Apply, Apply's use of the template was only tested by the merge itself. After approval it finished 0 added, 0 changed, 0 destroyed.",
+      "The testing was the interesting part, because no single run covered all of it. The PR run tested the template through Plan, which showed No changes. It didn't touch the drift pipeline's file, so I ran that by hand, and it was green. And because PR runs skip Apply, Apply's use of the template was only tested by the merge itself. After approval it finished 0 added, 0 changed, 0 destroyed.",
       'A green check only covers what it actually ran. Know which parts each test skips, and test those another way.',
     ],
     screenshots: [
