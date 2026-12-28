@@ -8,11 +8,11 @@ import driftImg from '../../assets/SecureExpenseClaims/SEC49.webp'
 const images = [
   {
     src: attacksImg,
-    alt: 'Terminal output of the attack script listing 28 access control attacks, each marked PASS with the status code the app returned',
+    alt: 'Terminal output of the attack script listing 28 access control checks, each marked PASS with the status code the app returned',
     width: 1372,
     height: 1142,
     caption:
-      'The attack script against the deployed app with real Entra tokens. All 28 attacks were refused with the status code written down before the run.',
+      'The attack script against the deployed app with real Entra tokens. 24 attacks were refused and 4 legitimate actions worked, each with the status code written down before the run.',
   },
   {
     src: devHeadersImg,
@@ -156,117 +156,9 @@ function SecureExpenseClaims() {
           </div>
         </div>
 
-        {/* What's built so far */}
+        {/* Proof */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">
-            What&apos;s Built So Far
-          </h2>
-          <ul className="space-y-2 text-ink-muted">
-            <li>
-              • STRIDE threat model with a planned control and phase for every
-              threat
-            </li>
-            <li>
-              • CI on every PR: tests, gitleaks, Semgrep, Trivy on both images,
-              NuGet and npm audit, and actionlint, all required on main. Each
-              check has been seen failing on a real or planted problem
-            </li>
-            <li>
-              • Ownership checks inside the query that loads a claim, so another
-              user&apos;s claim returns 404 and unknown JSON fields are rejected
-            </li>
-            <li>
-              • Submit, approve, reject and pay, with separation of duties and
-              an audit row written in the same transaction as each change
-            </li>
-            <li>
-              • Receipt uploads checked by their first bytes, capped at 5 MB and
-              downloadable only by people who can see the claim
-            </li>
-            <li>
-              • Generic error responses with a trace ID, and a per-user rate
-              limit
-            </li>
-            <li>
-              • An Admin role that can change reporting lines but can&apos;t
-              approve or pay, with every change audited
-            </li>
-            <li>
-              • A React frontend for each role, with a development-only sign-in
-              that a test proves is off in Production
-            </li>
-            <li>
-              • The whole app in Docker Compose, with nginx as the only way in
-            </li>
-            <li>
-              • Integration tests against real Postgres and Azurite in
-              containers
-            </li>
-            <li>
-              • Terraform deploys from GitHub Actions with OIDC and no secrets:
-              a read-only identity plans on PRs, and a deploy identity only gets
-              a token inside an approval-gated environment
-            </li>
-            <li>
-              • The API in Azure Container Apps, pinned to the digest of an
-              image Trivy scanned, with Postgres and storage on private
-              networking and no keys or passwords
-            </li>
-            <li>
-              • A database role for the API that can only read and insert audit
-              rows, so the database refuses edits to the audit trail
-            </li>
-            <li>
-              • A weekly drift check that passes when the environment is torn
-              down and went red on a tag added in the portal
-            </li>
-            <li>
-              • App roles held in Entra ID, and seven bad-token tests that each
-              fail when their check is switched off
-            </li>
-            <li>
-              • Entra sign-in working end to end in Azure, with the web app
-              served from the API&apos;s origin and registered as a single-page
-              app with no secret
-            </li>
-            <li>
-              • An attack script that tries 28 access control attacks with real
-              tokens. It caught a planted IDOR, and all 28 were refused in Azure
-            </li>
-            <li>
-              • Eight Azure Policy guardrails on the resource group that the
-              pipeline identity cannot change, each tried and refused as Owner
-            </li>
-            <li>
-              • Defender for Storage malware scanning, with receipt downloads
-              that fail closed unless the blob is tagged clean, and the
-              enrolment in Terraform
-            </li>
-          </ul>
-        </div>
-
-        {/* Status */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Status</h2>
-          <p className="text-ink-muted">
-            Complete. Before using this in production I&apos;d log the manager
-            at decision time so the Sentinel rules don&apos;t depend on history,
-            find out why the pipeline&apos;s apply leaves malware scanning off,
-            and limit who can write blob index tags, because the download gate
-            trusts them. I&apos;d also add a Content-Security-Policy to the app
-            the API serves, review token storage (tokens sit in sessionStorage),
-            put the eight policy assignments into the drift check, and set a
-            spending limit, since my two budgets email me and stop nothing. Two
-            detections are not built: failed sign-ins and forged tokens, because
-            the API logs no token failures and Entra&apos;s sign-in logs need a
-            paid licence, and Defender malicious-file alerts, which need the
-            paid plan.
-          </p>
-        </div>
-
-        {/* Screenshots */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mt-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Screenshots</h2>
+          <h2 className="text-2xl font-bold text-ink mb-6">Proof</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {images.map((image) => (
               <ScreenshotFigure
@@ -279,6 +171,168 @@ function SecureExpenseClaims() {
               />
             ))}
           </div>
+        </div>
+
+        {/* What's built */}
+        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
+          <h2 className="text-2xl font-bold text-ink mb-6">
+            What&apos;s Built
+          </h2>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div>
+              <h3 className="text-lg font-semibold text-ink mb-3">
+                Access control
+              </h3>
+              <ul className="space-y-2 text-ink-muted">
+                <li>
+                  • Ownership checks inside the query that loads a claim, so
+                  another user&apos;s claim returns 404 and unknown JSON fields
+                  are rejected
+                </li>
+                <li>
+                  • Submit, approve, reject and pay, with separation of duties
+                  and an audit row written in the same transaction as each
+                  change
+                </li>
+                <li>
+                  • An Admin role that can change reporting lines but can&apos;t
+                  approve or pay, with every change audited
+                </li>
+                <li>
+                  • App roles held in Entra ID, and seven bad-token tests that
+                  each fail when their check is switched off
+                </li>
+                <li>
+                  • Entra sign-in working end to end in Azure, with the web app
+                  served from the API&apos;s origin and registered as a
+                  single-page app with no secret
+                </li>
+                <li>
+                  • An attack script that tries 24 access control attacks with
+                  real tokens. It caught a planted IDOR, and all 24 were refused
+                  in Azure
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-ink mb-3">
+                Data and uploads
+              </h3>
+              <ul className="space-y-2 text-ink-muted">
+                <li>
+                  • Receipt uploads checked by their first bytes, capped at 5 MB
+                  and downloadable only by people who can see the claim
+                </li>
+                <li>
+                  • Defender for Storage malware scanning, with receipt
+                  downloads that fail closed unless the blob is tagged clean,
+                  and the enrolment in Terraform
+                </li>
+                <li>
+                  • A database role for the API that can only read and insert
+                  audit rows, so the database refuses edits to the audit trail
+                </li>
+                <li>
+                  • Generic error responses with a trace ID, and a per-user rate
+                  limit
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-ink mb-3">
+                Pipeline and Azure
+              </h3>
+              <ul className="space-y-2 text-ink-muted">
+                <li>
+                  • CI on every PR: tests, gitleaks, Semgrep, Trivy on both
+                  images, NuGet and npm audit, and actionlint, all required on
+                  main. Each check has been seen failing on a real or planted
+                  problem
+                </li>
+                <li>
+                  • Terraform deploys from GitHub Actions with OIDC and no
+                  secrets: a read-only identity plans on PRs, and a deploy
+                  identity only gets a token inside an approval-gated
+                  environment
+                </li>
+                <li>
+                  • The API in Azure Container Apps, pinned to the digest of an
+                  image Trivy scanned, with Postgres and storage on private
+                  networking and no keys or passwords
+                </li>
+                <li>
+                  • Eight Azure Policy guardrails on the resource group that the
+                  pipeline identity cannot change, each tried and refused as
+                  Owner
+                </li>
+                <li>
+                  • A weekly drift check that passes when the environment is
+                  torn down and went red on a tag added in the portal
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-ink mb-3">
+                App and tests
+              </h3>
+              <ul className="space-y-2 text-ink-muted">
+                <li>
+                  • STRIDE threat model with a planned control and phase for
+                  every threat
+                </li>
+                <li>
+                  • A React frontend for each role, with a development-only
+                  sign-in that a test proves is off in Production
+                </li>
+                <li>
+                  • The whole app in Docker Compose, with nginx as the only way
+                  in
+                </li>
+                <li>
+                  • Integration tests against real Postgres and Azurite in
+                  containers
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* What broke */}
+        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
+          <h2 className="text-2xl font-bold text-ink mb-6">What Broke</h2>
+          <ul className="space-y-2 text-ink-muted">
+            <li>
+              • Malware scanning looked on and was off. A rebuilt storage
+              account was never enrolled in Defender, and I only found out
+              because a clean receipt was refused.
+            </li>
+            <li>• An auto-merge didn&apos;t wait for CI.</li>
+            <li>
+              • A Sentinel rule stayed quiet on real approvals, which looked
+              like a pass. It had no manager history to compare against.
+            </li>
+          </ul>
+        </div>
+
+        {/* Status */}
+        <div className="bg-card border border-line rounded-lg shadow-card p-8">
+          <h2 className="text-2xl font-bold text-ink mb-6">
+            What I&apos;d Change for Production
+          </h2>
+          <p className="text-ink-muted">
+            Before using this in production I&apos;d log the manager at decision
+            time so the Sentinel rules don&apos;t depend on history, find out
+            why the pipeline&apos;s apply leaves malware scanning off, and limit
+            who can write blob index tags, because the download gate trusts
+            them. I&apos;d also add a Content-Security-Policy to the app the API
+            serves, review token storage (tokens sit in sessionStorage), put the
+            eight policy assignments into the drift check, and set a spending
+            limit, since my two budgets email me and stop nothing. Two
+            detections are not built: failed sign-ins and forged tokens, because
+            the API logs no token failures and Entra&apos;s sign-in logs need a
+            paid licence, and Defender malicious-file alerts, which need the
+            paid plan.
+          </p>
         </div>
       </div>
     </section>

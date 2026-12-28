@@ -50,6 +50,47 @@ export const claudeProjects = new Set(['Personal Ops Platform', 'GRC Lite'])
  */
 export const cyberDiaryEntries: DiaryEntry[] = [
   {
+    id: 'portfolio-site-entry-5-security-patch-stuck-behind-a-version-conflict',
+    date: '2026-12-28',
+    category: 'Portfolio Site',
+    title: 'A security patch stuck behind a 3D library',
+    workedOn: [
+      'Found that every Dependabot PR since 12 November had failed CI, and why',
+      'Cleared two critical advisories and the version conflict that was blocking the updates',
+    ],
+    body: [
+      "I asked Claude to review this whole site, and the finding that mattered most wasn't about the design. Every Dependabot PR since 12 November had failed CI, eight in a row. Minor and patch updates share one PR and merge on their own when the checks pass. These never passed, so nothing had been updated in six weeks.",
+      "Six of the eight failed on the same line. The PR moved three, the 3D library behind the CTF map, to 0.187, and postprocessing 6.39.5 only accepts versions below that. npm ci stopped there, so lint, tests and the audit never ran. The same PR also carried Vite updates. From 19 November it held 8.3.8, and on 16 December a critical advisory came out for the version I was on, fixed in 8.3.7. The patch was already sitting in a PR that couldn't install.",
+      'The other two failures were the audit gate doing its job. Those PRs only touched GitHub Actions, but npm audit found critical advisories in packages already on main. My exposure was small: the Vite one needs a dev server open to the network, the cross-spawn one only affects Windows, and the live site is static files. But main itself never went red, because CI only runs on a PR or a push and there had been no push since 12 November.',
+      "Claude made the fix on a branch. npm audit fix cleared the advisories. A postprocessing release from 1 November already accepts three 0.187, but it is a dependency of a dependency and the Dependabot PRs never moved it, so Claude updated it separately. The audit is back to 0, and three 0.187 now installs in a test copy. What I haven't fixed is the silence: if the group gets stuck again, nothing tells me except the PR itself.",
+      'Grouping updates means one package that will not install holds back every patch beside it. Automatic patching needs something that notices when it stops, because a failed update PR looks a lot like one that is waiting its turn.',
+    ],
+    codeSnippets: [
+      {
+        label: 'Why six of the PRs could not install (CI log)',
+        code: 'npm error code ERESOLVE\nnpm error Found: three@0.187.0\nnpm error peer three@">= 0.168.0 < 0.187.0" from postprocessing@6.39.5',
+      },
+    ],
+    tools: ['Dependabot', 'npm audit', 'GitHub Actions', 'Claude Code'],
+    tags: [
+      'Portfolio Site',
+      'supply chain',
+      'Dependabot',
+      'patch management',
+      'CI/CD pipeline',
+    ],
+    links: [
+      {
+        label: 'Vite advisory GHSA-p4f5-76q4-ffq7',
+        url: 'https://github.com/advisories/GHSA-p4f5-76q4-ffq7',
+      },
+      {
+        label: 'cross-spawn advisory GHSA-ghv9-86vm-4v8m',
+        url: 'https://github.com/advisories/GHSA-ghv9-86vm-4v8m',
+      },
+    ],
+  },
+  {
     id: 'personal-ops-platform-entry-14-learning-iso-27001-with-a-message-that-admits-the-gaps',
     date: '2026-11-12',
     category: 'Personal Ops Platform',
@@ -59,8 +100,8 @@ export const cyberDiaryEntries: DiaryEntry[] = [
       'Threat model section G, ADR 15 and a new risk for a service that takes no input',
     ],
     body: [
-      'I want to understand ISO 27001 properly, and reading it once does not make it stick. So I built a small service that sends one clause or Annex A control to Telegram every morning at 09:30, after the diary message. There are 118 entries in a fixed order: the 25 management system clauses first, then the 93 controls. Each one says what it asks, where it shows up in my own projects, and gives one interview-style question. The entry for a day is worked out from the date, so a missed day is skipped and nothing is stored.',
-      'The decision I care about is that a fixed file writes the messages, and a model does not. A model would add a bill and a way for a confident wrong claim to reach me every morning, and I am trying to learn the real thing. The standard is copyrighted, so every entry is in my own words. I wrote them from memory, without the standard open, so the wording needs checking, and I kept that as an open row in the threat model, not a footnote.',
+      'I want to understand ISO 27001 properly, and reading it once does not make it stick. So Claude built a small service, to my brief, that sends one clause or Annex A control to Telegram every morning at 09:30, after the diary message. There are 118 entries in a fixed order: the 25 management system clauses first, then the 93 controls. Each one says what it asks, where it shows up in my own projects, and gives one interview-style question. The entry for a day is worked out from the date, so a missed day is skipped and nothing is stored.',
+      'The decision I care about is that a fixed file writes the messages, and a model does not. A model would add a bill and a way for a confident wrong claim to reach me every morning, and I am trying to learn the real thing. The standard is copyrighted, so no entry quotes it. Claude wrote them from memory, without the standard open, so the wording needs checking, and I kept that as an open row in the threat model, not a footnote.',
       'The part that took care was the line about my own stack. Several first drafts claimed controls I could not point to, such as a clearer deploy checklist after I forgot the timer, antivirus on the box, and nothing being open to the internet. I removed or softened each one I could not back with something I had built or checked. What is left names the gaps as often as the matches: no internal policy document, no Statement of Applicability, no impartial internal audit, no backup restore test, no outbound allowlist.',
       'The service takes no input and calls nothing except Telegram, so there was nothing to attack. The threat model section for it has five rows instead of a test batch, and one of them, a wrong entry, is still open. It started on the box without trouble, but I have not yet seen its first message, which is due tomorrow at 09:30.',
       'A message that tells you where you fall short is more useful than one that flatters you, and a control I cannot show is a gap I should be able to name. I would rather hear it from my own tooling every morning than discover it in an interview.',
@@ -883,12 +924,12 @@ k.shah,IT lead,Left 2026-02-27,Enabled,2026-03-02,Yes`,
     title: 'Attacking my own access control with real tokens',
     milestone: true,
     workedOn: [
-      'Wrote a script that runs 28 access control attacks against the deployed app',
+      'Wrote a script that runs 28 access control checks against the deployed app: 24 attacks, and 4 legitimate actions that must work',
       'Ran it in Azure with real Entra ID tokens for each test user',
     ],
     body: [
-      "To finish Phase 3 I attacked the app the way a signed-in user would. A script takes real Entra access tokens for Alice, Manny, Fiona and Adam, sets up its own claims, then tries 28 things each user shouldn't be able to do: read someone else's claim or receipt by ID, approve or pay without the role, approve a claim from someone who isn't your report, approve or pay your own claim, smuggle a status field into a new claim, pay the same claim twice, and send forged tokens. Every attack has its expected status written in the script before it runs, and the script fails if any of them gets through.",
-      "Before trusting a list of passes, I checked the script could fail. I ran it against a copy of the API with the ownership check removed from the claim read endpoint, and it reported the IDOR with a 200 where it expected 404. Then I ran it against Azure. All 28 were refused. Missing a role got 403, a claim outside your scope got 404, the same answer as an ID that doesn't exist, and the forged tokens got 401. That included a genuine Microsoft-signed token issued for Graph, Alice's token with every role added, and her token resent with alg none.",
+      "To finish Phase 3 I attacked the app the way a signed-in user would. A script takes real Entra access tokens for Alice, Manny, Fiona and Adam, sets up its own claims, then tries 24 things each user shouldn't be able to do: read someone else's claim or receipt by ID, approve or pay without the role, approve a claim from someone who isn't your report, approve or pay your own claim, smuggle a status field into a new claim, pay the same claim twice, and send forged tokens. Every attack has its expected status written in the script before it runs, and the script fails if any of them gets through. Another 4 checks are legitimate actions, like a manager approving a report's claim, so an API that refused everyone would fail too.",
+      "Before trusting a list of passes, I checked the script could fail. I ran it against a copy of the API with the ownership check removed from the claim read endpoint, and it reported the IDOR with a 200 where it expected 404. Then I ran it against Azure. All 24 attacks were refused and the 4 legitimate actions went through. Missing a role got 403, a claim outside your scope got 404, the same answer as an ID that doesn't exist, and the forged tokens got 401. That included a genuine Microsoft-signed token issued for Graph, Alice's token with every role added, and her token resent with alg none.",
       'Getting the tokens into the script was harder than the attacks. Pasting did nothing, because a macOS terminal accepts at most 1024 characters on an input line and an access token is longer, so the script now reads the clipboard instead. Later a separate check looked as if signing out had revoked a token, until I found that copying the command had replaced the token on the clipboard. With that fixed, a token copied before sign-out still worked afterwards, which is how bearer tokens behave. I wrote it up as a known gap.',
       "You can trust a test suite once you've watched it catch the thing it's for, and a security script is no different.",
     ],
@@ -2487,11 +2528,11 @@ k.shah,IT lead,Left 2026-02-27,Enabled,2026-03-02,Yes`,
     links: [
       {
         label: 'Live on the site',
-        url: 'https://charlesgoodsir.com/#/visitors',
+        url: 'https://charlesgoodsir.com/visitors',
       },
       {
         label: 'Risk assessment for this feature',
-        url: 'https://charlesgoodsir.com/#/visitors/risk-assessment',
+        url: 'https://charlesgoodsir.com/visitors/risk-assessment',
       },
     ],
   },
@@ -2803,12 +2844,12 @@ k.shah,IT lead,Left 2026-02-27,Enabled,2026-03-02,Yes`,
     title:
       'A lightweight risk assessment of the homelab, mapped to NIST CSF 2.0',
     workedOn: [
-      "Wrote a lightweight risk assessment of the whole homelab environment (mini PC, vulnerable app, CI/CD pipeline, GitHub repo), structured around NIST CSF 2.0's five functions",
+      "Wrote a lightweight risk assessment of the whole homelab environment (mini PC, vulnerable app, CI/CD pipeline, GitHub repo), structured around five of NIST CSF 2.0's six functions",
       'Listed the actual assets and threats, rated each by likelihood and impact, and mapped the controls already built - SSH hardening, ufw, fail2ban, SAST/secrets/DAST, SHA-pinned Actions - against Identify/Protect/Detect/Respond/Recover',
       'Flagged the real gaps rather than skipping them: no patch cadence on the mini PC, no Recover function in practice, no network segmentation',
     ],
     body: [
-      "Stepped back from the hands-on exploit-and-fix work today to write a lightweight risk assessment of the whole homelab: the mini PC, the vulnerable app, the CI/CD pipeline, and the GitHub repo housing it. Structured it around NIST CSF 2.0's five functions - Identify, Protect, Detect, Respond, Recover - since that's the framework most of the AppSec and GRC job specs I'm reading name directly.",
+      "Stepped back from the hands-on exploit-and-fix work today to write a lightweight risk assessment of the whole homelab: the mini PC, the vulnerable app, the CI/CD pipeline, and the GitHub repo housing it. Structured it around five of NIST CSF 2.0's six functions - Identify, Protect, Detect, Respond, Recover, leaving out Govern - since that's the framework most of the AppSec and GRC job specs I'm reading name directly.",
       'The point was not to invent controls to document. Everything under Protect and Detect is stuff already built over the last few weeks - SSH key auth, ufw, fail2ban, Semgrep/gitleaks/ZAP in the pipeline, SHA-pinned Actions - mapped after the fact onto a standard structure instead of left as a loose pile of homelab tasks.',
       'Recover came back mostly empty, and I left it that way rather than padding it out. There is no backup or disaster-recovery process for the mini PC, which is a real gap on paper and a non-issue in practice since there is no production data to lose. Writing that down as a gap felt like the more honest version of the exercise than skipping the section.',
       'This is the part of the job I have not had much reason to practice day to day: taking real technical controls and describing them the way a risk register would, rather than the way an engineer would. Worth doing on purpose rather than meeting it for the first time in an actual GRC role.',

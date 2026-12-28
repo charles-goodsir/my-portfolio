@@ -23,7 +23,8 @@ function RootLayout() {
         Skip to content
       </a>
       <Nav />
-      <main id="main" className="bg-page">
+      {/* Focusable so the skip link and page changes can move focus here */}
+      <main id="main" tabIndex={-1} className="bg-page">
         <Outlet />
       </main>
       <footer className="border-t border-line">

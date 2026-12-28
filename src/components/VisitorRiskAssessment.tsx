@@ -30,9 +30,10 @@ function VisitorRiskAssessment() {
           </h1>
           <p className="text-xl text-ink-muted">
             A lightweight risk assessment of the visitor-counter feature, mapped
-            to NIST CSF 2.0's five functions - the same structure used for the
-            AppSec Homelab assessment, applied here to the site's first real
-            piece of backend infrastructure.
+            to five of NIST CSF 2.0's six functions - the same structure used
+            for the AppSec Homelab assessment, applied here to the site's first
+            real piece of backend infrastructure. Govern, the function 2.0
+            added, is listed under Known Gaps.
           </p>
         </div>
 
@@ -157,6 +158,10 @@ function VisitorRiskAssessment() {
             <li>
               • No Detect function beyond the rate limiter, and no automated
               Respond beyond the 429 it returns.
+            </li>
+            <li>
+              • Govern is not assessed. I own the feature alone, and there is no
+              written policy or risk appetite behind the decisions on this page.
             </li>
           </ul>
         </div>

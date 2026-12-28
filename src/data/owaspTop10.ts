@@ -29,7 +29,7 @@ export const owaspTop10: OwaspRisk[] = [
       "Gave the Admin role its own endpoints with no approve or pay permissions, so an admin calling approve gets a 403. Changing someone's manager is tested end to end: the old manager gets a 404 on the claim and the new one can approve it",
       'Moved the expense claims roles into Entra ID as app roles assigned on the enterprise app, with assignment required, so nobody inside the app, Admin included, can change their own role',
       "Found that my own unassigned account could still get a token for the expense claims API, because Entra checks assignment on the app you sign in to and the web app didn't require it. Fixed it twice: the web app now requires assignment, and the API rejects any token with no roles before it creates a user",
-      'Attacked the deployed expense claims app with real Entra tokens for each user: 28 access control attacks, including IDOR on claims and receipts, self-approval, smuggled status fields, double payment and forged tokens. All 28 were refused, after I checked the script reported a planted IDOR',
+      'Attacked the deployed expense claims app with real Entra tokens for each user: 24 access control attacks, including IDOR on claims and receipts, self-approval, smuggled status fields, double payment and forged tokens, plus 4 legitimate actions that had to work. All 24 attacks were refused, after I checked the script reported a planted IDOR',
       'Opened a PR adding an Azure Policy assignment through the expense claims pipeline. The plan went green with one to add, and the apply failed with a 403, because the pipeline identity is Contributor and cannot write Microsoft.Authorization. The thing that builds the environment cannot switch off its own guardrails',
       'Gave the personal ops dashboard its own Postgres role, dashboard_ro, with SELECT on four tables. On the live box an INSERT, a DELETE and a read of the rules table were each refused. RESET ROLE does not undo the role but SET ROLE to my own login user does, which I accepted because the dashboard runs fixed queries, and recorded it in an ADR',
       'Stored the pending-charge description masked and gave the dashboard role a column grant that leaves it out. My first attack test ran as the table owner, so it could not show that a query reading the description fails for the role the page runs as. I added a test that runs the meter query as dashboard_ro and gets permission denied',
@@ -66,7 +66,7 @@ export const owaspTop10: OwaspRisk[] = [
         entryId: 'secure-expense-claims-entry-27-assignment-required-wasnt',
       },
       {
-        label: 'Expense claims: 28 access control attacks with real tokens',
+        label: 'Expense claims: access control attacks with real tokens',
         entryId: 'secure-expense-claims-entry-29-twenty-eight-attacks',
       },
       {
@@ -223,6 +223,7 @@ export const owaspTop10: OwaspRisk[] = [
       'Set Dependabot up with a 7 day cooldown and no auto-merge. It moved my image from Node 24 to Node 25 before I had written an ignore rule, so I pinned the Node 24 digest back and added rules for the node image, Node types and the pre-1.0 Ollama image',
       'Built a release workflow for the personal ops image with no third party actions: Trivy and cosign are downloaded at pinned versions and checked against pinned checksums. The scan found 14 fixable high or critical findings in my own base image, 7 in the bundled npm and 7 in a Debian package, and the final image now reports none',
       "Signed each image with keyless cosign and made the mini PC verify the signature against my release workflow on main, by digest, before it deploys. An image with no signature and one signed by Sigstore's own identity were both refused, and a failed health check rolls back to the previous image",
+      "Found this portfolio's grouped Dependabot PR had failed CI every week since 12 November: one version conflict stopped npm ci, which held back a Vite release with the fix for a critical advisory. Cleared the conflict and the advisories, and the audit is back to 0",
     ],
     next: ['Generate an SBOM for the app'],
     tools: ['Dependabot', 'Trivy', 'gitleaks', 'NuGet audit', 'cosign'],
@@ -251,6 +252,11 @@ export const owaspTop10: OwaspRisk[] = [
       {
         label: 'Portfolio: splitting Dependabot majors from auto-merge',
         entryId: 'portfolio-site-entry-2-rulesets-signing-dependabot',
+      },
+      {
+        label: 'Portfolio: a security patch stuck behind a version conflict',
+        entryId:
+          'portfolio-site-entry-5-security-patch-stuck-behind-a-version-conflict',
       },
       {
         label: 'Expense claims: NuGet audit and checksum-verified Trivy',

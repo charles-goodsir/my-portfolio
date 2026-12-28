@@ -9,12 +9,30 @@ import img6 from '../../assets/Detour/detour-6.webp'
 
 function Detour() {
   const images = [
-    { src: img1, alt: 'Detour App Screenshot 1' },
-    { src: img2, alt: 'Detour App Screenshot 2' },
-    { src: img3, alt: 'Detour App Screenshot 3' },
-    { src: img4, alt: 'Detour App Screenshot 4' },
-    { src: img5, alt: 'Detour App Screenshot 5' },
-    { src: img6, alt: 'Detour App Screenshot 6' },
+    {
+      src: img1,
+      alt: 'Home screen with the latest Detours from friends and buttons for Circles, Beacons and Friends',
+    },
+    {
+      src: img2,
+      alt: 'Explore map with category filters and pins grouped by area',
+    },
+    {
+      src: img3,
+      alt: 'Profile page with counts of Detours, Circles and bookmarks above a photo grid',
+    },
+    {
+      src: img4,
+      alt: 'Home screen with recent posts from Circles, a list of friends and their recommendations',
+    },
+    {
+      src: img5,
+      alt: 'New Detour form with a name field, category buttons and a map pin to place',
+    },
+    {
+      src: img6,
+      alt: 'Circle picker for choosing which group can see a new Detour',
+    },
   ]
 
   return (
@@ -67,8 +85,9 @@ function Detour() {
             {[
               'React Native',
               'TypeScript',
-              'Firebase',
-              'Google Maps API',
+              'Supabase',
+              'PostGIS',
+              'Apple Maps',
               'Expo',
             ].map((tech) => (
               <span
@@ -106,10 +125,10 @@ function Detour() {
               submission.
             </p>
             <p className="text-ink-muted">
-              Google Maps API handles search, location, and routing; Firebase
-              handles auth and stores each user's saved places and routes. The
-              repo is private, so the App Store listing and this page are what's
-              public.
+              Apple Maps draws the map. Supabase handles auth and stores each
+              user's saved places and routes, with row-level security policies
+              restricting each user to their own data. The repo is private, so
+              the App Store listing and this page are what's public.
             </p>
           </div>
         </div>

@@ -8,6 +8,58 @@ import Transactions from '../../assets/finance-tracker/finance-transactions.webp
 import { Link } from 'react-router'
 import ScreenshotFigure from '../ui/ScreenshotFigure'
 
+const images = [
+  {
+    src: Main_Screen,
+    alt: 'Dashboard with tiles for income, expenses, net worth and savings rate, before any data is loaded',
+    width: 1400,
+    height: 924,
+    caption: 'Dashboard',
+  },
+  {
+    src: CSV_Import,
+    alt: 'CSV import page for loading a bank export',
+    width: 1400,
+    height: 943,
+    caption: 'CSV import, reviewed before anything is committed',
+  },
+  {
+    src: Transactions,
+    alt: 'Transactions page with a form and a categorised list',
+    width: 1400,
+    height: 956,
+    caption: 'Transactions',
+  },
+  {
+    src: Accounts_1,
+    alt: 'Accounts page for adding and editing account balances',
+    width: 1400,
+    height: 942,
+    caption: 'Accounts',
+  },
+  {
+    src: Accounts_2,
+    alt: 'Accounts page scrolled down to credit card use and monthly balance snapshots',
+    width: 1400,
+    height: 949,
+    caption: 'Credit card use and monthly snapshots',
+  },
+  {
+    src: Goals,
+    alt: 'Goals page listing savings goals',
+    width: 1400,
+    height: 942,
+    caption: 'Goals',
+  },
+  {
+    src: Smart_Insights,
+    alt: 'Insights page summarising spending',
+    width: 1400,
+    height: 930,
+    caption: 'Insights',
+  },
+]
+
 function FinanceTracker() {
   return (
     <section className="bg-page py-16 px-4">
@@ -156,300 +208,13 @@ function FinanceTracker() {
           </div>
         </div>
 
-        {/* Key Features */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">Key Features</h2>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Transaction Management
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• Add, view, and categorize transactions</li>
-                <li>• Bulk CSV import/export</li>
-                <li>• Transaction history and search</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Automation & Integration
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• CSV import with interactive review & commit</li>
-                <li>• Auto‑classification (rules + Gemini fallback)</li>
-                <li>• Telegram reminders and commit summaries</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Desktop Experience
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>
-                  • Tabs: Dashboard, Transactions, CSV Import, Accounts, Goals,
-                  Insights
-                </li>
-                <li>
-                  • Credit Card widget: utilization, activity, payment history
-                </li>
-                <li>
-                  • Quick insights, recent transactions, health indicators
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Security & Reliability
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>
-                  • Data model conventions (exclude transfers/payments/ATM from
-                  spend)
-                </li>
-                <li>• Application logs and diagnostics</li>
-                <li>• Backup/restore of local database</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Technical Implementation */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">
-            Technical Implementation
-          </h2>
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Backend Components (AWS)
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>
-                  • <strong>FastAPI on Lambda:</strong> REST API with Pydantic
-                  models and serialization
-                </li>
-                <li>
-                  • <strong>DynamoDB Tables:</strong> Transactions, snapshots,
-                  learning patterns, aggregate stats
-                </li>
-                <li>
-                  • <strong>EventBridge (cron):</strong> Monthly Telegram
-                  reminder trigger
-                </li>
-                <li>
-                  • <strong>Hybrid Classifier:</strong> Rules engine with Gemini
-                  fallback and confidence scoring
-                </li>
-                <li>
-                  • <strong>Learning System:</strong> Stores corrections and
-                  applies patterns over time
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Desktop Architecture (PyQt6)
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>
-                  • <strong>PyQt6 Widgets:</strong> Tabs for Dashboard,
-                  Transactions, CSV Import, Accounts, Goals, Insights
-                </li>
-                <li>
-                  • <strong>Model-View Patterns:</strong> Clean state/data flow
-                </li>
-                <li>
-                  • <strong>SQLite Cache:</strong> Fast reads and offline
-                  support with migrations
-                </li>
-                <li>
-                  • <strong>Background Workers:</strong> Threads for long tasks
-                </li>
-                <li>
-                  • <strong>Requests & Dotenv:</strong> HTTP to AWS API;
-                  configuration via .env
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                DevOps & Deployment
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• AWS SAM for IaC (template.yaml)</li>
-                <li>• PyInstaller packaging for macOS</li>
-                <li>• Optional code signing/notarization</li>
-                <li>• Environment configs via python-dotenv</li>
-                <li>• CloudWatch monitoring for backend</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Future Enhancements */}
-        <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">
-            Future Enhancements (Roadmap)
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Phase 4: Smart Features
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• Machine Learning categorization</li>
-                <li>• JWT Authentication</li>
-                <li>• Advanced analytics</li>
-                <li>• Budget tracking</li>
-                <li>• Predictive insights</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Phase 5: Desktop Enhancements
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• Auto-updates for macOS builds</li>
-                <li>• System tray and background sync</li>
-                <li>• Native notifications</li>
-                <li>• Receipt scanning (OCR)</li>
-                <li>• Accessibility improvements</li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-3">
-                Phase 6: Collaboration
-              </h3>
-              <ul className="space-y-2 text-ink-muted">
-                <li>• Multi-user accounts</li>
-                <li>• Family budgeting</li>
-                <li>• Shared financial goals</li>
-                <li>• Expense splitting</li>
-                <li>• Investment tracking</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
         {/* Screenshots */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8">
-          <h2 className="text-2xl font-bold text-ink mb-6">
-            Application Screenshots
-          </h2>
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Dashboard Overview
-              </h3>
-              <p className="text-ink-muted mb-4">
-                The main dashboard provides a comprehensive view of financial
-                data with intuitive navigation and real-time updates.
-              </p>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={Main_Screen}
-                  alt="Finance Tracker dashboard showing transaction overview and navigation"
-                  width={1400}
-                  height={924}
-                />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Transaction Management
-              </h3>
-              <p className="text-ink-muted mb-4">
-                Add and manage transactions with smart categorization and bulk
-                import capabilities.
-              </p>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={Transactions}
-                  alt="Transaction management interface with form inputs and categorization"
-                  width={1400}
-                  height={956}
-                />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Accounts Management
-              </h3>
-              <p className="text-ink-muted mb-4">
-                Manage your accounts with the accounts feature.
-              </p>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={Accounts_1}
-                  alt="Accounts Management Interface allowing adding and editing account balances"
-                  width={1400}
-                  height={942}
-                />
-              </div>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={Accounts_2}
-                  alt="Second Accounts Screenshot"
-                  width={1400}
-                  height={949}
-                />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Data Import/Export
-              </h3>
-              <p className="text-ink-muted mb-4">
-                Bulk data management with CSV import/export functionality for
-                smooth data migration.
-              </p>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={CSV_Import}
-                  alt="CSV import/export interface for bulk data management"
-                  width={1400}
-                  height={943}
-                />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Goals Management
-              </h3>
-              <p className="text-ink-muted mb-4">
-                Set and manage your financial goals with the goals feature.
-              </p>
-            </div>
-            <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-              <ScreenshotFigure
-                src={Goals}
-                alt="Goals management interface showing you your financial goals"
-                width={1400}
-                height={942}
-              />
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-ink mb-4">
-                Smart Insights{' '}
-              </h3>
-              <p className="text-ink-muted mb-4">
-                Get quick insights into your financial health with the smart
-                insights feature.
-              </p>
-              <div className="bg-sunken rounded-lg overflow-hidden max-w-2xl">
-                <ScreenshotFigure
-                  src={Smart_Insights}
-                  alt="Smart insights showing you your financial health"
-                  width={1400}
-                  height={930}
-                />
-              </div>
-            </div>
+          <h2 className="text-2xl font-bold text-ink mb-6">Screenshots</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {images.map((image) => (
+              <ScreenshotFigure key={image.src} {...image} />
+            ))}
           </div>
         </div>
       </div>

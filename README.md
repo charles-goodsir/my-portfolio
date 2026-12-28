@@ -15,7 +15,7 @@ This site doubles as a running log of that move, with the work behind each claim
 ### What's on here
 
 - **Experience**: professional background, reframed toward AppSec/DevSecOps, plus education and certifications
-- **CyberDiary**: a dated log of security labs completed, with write-ups, solutions, screenshots, and scripts, filterable by vulnerability type
+- **Lab Notes**: a dated log of security labs and projects, one notebook per project, with write-ups, solutions, screenshots and scripts
 - **OWASP Top 10 (2025)**: a reference page covering all ten categories, with what I'm actively doing to learn each one
 - **Projects**: including [Detour](https://apps.apple.com/us/app/detour/id6743507600), a React Native app I shipped independently to the App Store, and other full-stack builds
 - **Visitor map**: a world map of where visitors come from, backed by a small Cloudflare Worker (see `worker/`), with a risk assessment of the feature
@@ -40,8 +40,8 @@ The plan and decisions behind it are in `plans/03-ctf-map.md`.
 
 ## Security
 
-- **Content Security Policy**: GitHub Pages can't send response headers, so a build-only plugin in `vite.config.ts` adds the policy as a `<meta>` tag in the built `index.html`. The one inline script (the GitHub Pages redirect shim) is allowed by its SHA-256 hash, recalculated on every build. The only external host allowed is the visitor map's Worker. `frame-ancestors` isn't available in a meta tag, so there's no clickjacking protection on this host
-- **Response headers**: GitHub Pages sends no HSTS, `X-Content-Type-Options` or `frame-ancestors` and doesn't let you add them. Fixing that needs a proxy in front of Pages (e.g. Cloudflare), which this site doesn't have. After each deploy, CI runs `scripts/check-live-site.sh` to confirm what Pages does allow: HTTP redirects to HTTPS, and the live HTML carries the CSP meta tag
+- **Content Security Policy**: GitHub Pages can't send response headers, so a build-only plugin in `vite.config.ts` adds the policy as a `<meta>` tag in the built `index.html`. The site has no inline scripts, so the policy allows none. The only external host allowed is the visitor map's Worker. `frame-ancestors` isn't available in a meta tag, so there's no clickjacking protection on this host
+- **Response headers**: GitHub Pages sends no HSTS, `X-Content-Type-Options` or `frame-ancestors` and doesn't let you add them. Fixing that needs a proxy in front of Pages (e.g. Cloudflare), which this site doesn't have. After each deploy, CI runs `scripts/check-live-site.sh` to confirm what Pages does allow: HTTP redirects to HTTPS, the live HTML carries the CSP meta tag, and a deep link returns a real page
 - **No third-party requests from the page**: fonts are self-hosted through `@fontsource` rather than loaded from Google Fonts
 - **Dependencies**: `npm audit --audit-level=high` runs in CI and blocks the merge and the deploy. Every Action is pinned to a full commit SHA, and Dependabot keeps packages and pins current. Build tooling lives in `devDependencies`
 
@@ -82,6 +82,8 @@ npm run preview
 ## Deployment
 
 There's no manual deploy. `.github/workflows/ci.yml` runs lint, Prettier, tests, the build and `npm audit` on every PR and push to `main`, alongside a gitleaks secret scan. On a push to `main`, once both pass, a deploy job publishes the built `dist/` to GitHub Pages. PRs run the checks but never deploy, and the `github-pages` environment only accepts deploys from `main`. Only the deploy job has write access to Pages.
+
+`npm run build` also pre-renders every page to its own HTML file (`src/prerender.tsx`), so real URLs work on GitHub Pages and search engines and link previews see the content. It writes `sitemap.xml` and `404.html` too. A new page needs a route in `App.tsx` and a title and description in `src/pageMeta.ts`; projects, Lab Notes entries and OWASP risks are picked up from their data files. Old `/#/` links are redirected to the real URL.
 
 ## Connect
 

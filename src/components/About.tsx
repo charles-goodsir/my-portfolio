@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import Me from '../assets/MyPic/me.webp'
-import { cyberDiaryEntries } from '../data/cyberDiaryEntries'
+import { claudeProjects, cyberDiaryEntries } from '../data/cyberDiaryEntries'
 import { owaspTop10 } from '../data/owaspTop10'
 import Experience from './Experience'
 
@@ -103,7 +103,10 @@ const stats: { label: string; value: string; to?: string }[] = [
   { label: 'CompTIA Security+', value: 'Jul 2026' },
   {
     label: 'Lab Notes entries',
-    value: String(cyberDiaryEntries.length),
+    // My own work only: the Claude-built notebooks are counted on their page.
+    value: String(
+      cyberDiaryEntries.filter((e) => !claudeProjects.has(e.category)).length,
+    ),
     to: '/diary',
   },
   { label: 'OWASP Top 10 complete', value: `${owaspDone} of 10`, to: '/owasp' },
