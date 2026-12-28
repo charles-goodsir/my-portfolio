@@ -104,7 +104,7 @@ const earlierProjects: Project[] = [
     title: 'Detour',
     description:
       'A mobile app for discovering local attractions and creating custom routes',
-    technologies: ['React Native', 'TypeScript', 'Supabase', 'PostGIS'],
+    technologies: ['React Native', 'TypeScript', 'Supabase', 'Apple Maps'],
   },
   {
     id: 'finance-tracker',
