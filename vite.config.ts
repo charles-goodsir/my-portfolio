@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { diaryIndex } from './src/data/diaryIndex.ts'
 
 // Content Security Policy, added to the built index.html only. The dev server
 // injects its own inline scripts (hot reload), which this policy would block.
@@ -40,8 +41,26 @@ function contentSecurityPolicy(): Plugin {
   }
 }
 
+// Swaps src/data/diaryIndex.ts for the data it produces, so listing pages don't
+// pull every full entry into the main bundle.
+function precomputeDiaryIndex(): Plugin {
+  return {
+    name: 'precompute-diary-index',
+    apply: 'build',
+    load(id) {
+      if (id.endsWith('/src/data/diaryIndex.ts'))
+        return `export const diaryIndex = ${JSON.stringify(diaryIndex)}`
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
-  plugins: [react(), tailwindcss(), contentSecurityPolicy()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    contentSecurityPolicy(),
+    precomputeDiaryIndex(),
+  ],
 })

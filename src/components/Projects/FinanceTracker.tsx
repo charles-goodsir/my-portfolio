@@ -87,7 +87,7 @@ function FinanceTracker() {
 
         {/* Project Header */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <h1 className="text-4xl font-bold text-ink">Finance Tracker 2.0</h1>
             <span className="inline-block bg-success/10 text-success px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
               Complete
@@ -150,7 +150,7 @@ function FinanceTracker() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               Finance Tracker 2.0 is a native macOS app built with PyQt6.
               Transactions live in a local SQLite cache so the UI stays fast and

@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import Me from '../assets/MyPic/me.webp'
-import { claudeProjects, cyberDiaryEntries } from '../data/cyberDiaryEntries'
+import { diaryIndex } from '../data/diaryIndex'
+import { claudeProjects } from '../data/projects'
 import { owaspTop10 } from '../data/owaspTop10'
 import Experience from './Experience'
 
@@ -105,7 +106,7 @@ const stats: { label: string; value: string; to?: string }[] = [
     label: 'Lab Notes entries',
     // My own work only: the Claude-built notebooks are counted on their page.
     value: String(
-      cyberDiaryEntries.filter((e) => !claudeProjects.has(e.category)).length,
+      diaryIndex.filter((e) => !claudeProjects.has(e.category)).length,
     ),
     to: '/diary',
   },

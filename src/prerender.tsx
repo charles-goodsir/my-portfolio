@@ -7,8 +7,11 @@ import { dirname } from 'node:path'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App.tsx'
+import { loadDiaryEntry } from './components/loadDiaryEntry.ts'
 import { cyberDiaryEntries } from './data/cyberDiaryEntries.ts'
 import { metaFor, paths } from './pageMeta.ts'
+
+await loadDiaryEntry() // renderToString can't wait for a lazy page
 
 const SITE = 'https://charlesgoodsir.com'
 const template = readFileSync('dist/index.html', 'utf8')

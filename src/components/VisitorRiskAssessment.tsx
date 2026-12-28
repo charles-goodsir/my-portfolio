@@ -39,7 +39,7 @@ function VisitorRiskAssessment() {
 
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
           <h2 className="text-2xl font-bold text-ink mb-4">Scope</h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted">
               Two assets: a Cloudflare Worker (<code>visitor-map</code>)
               exposing <code>POST /visit</code> and <code>GET /stats</code>, and

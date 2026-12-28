@@ -117,3 +117,6 @@ export const projects: Project[] = [
     technologies: ['React', 'TypeScript', 'Python'],
   },
 ]
+
+/** Notebooks of projects Claude built end to end; kept off the Lab Notes shelf and Home. */
+export const claudeProjects = new Set(['Personal Ops Platform', 'GRC Lite'])

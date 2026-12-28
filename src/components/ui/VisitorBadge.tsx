@@ -7,7 +7,7 @@ function VisitorBadge() {
   return (
     <Link
       to="/visitors"
-      className="fixed bottom-4 right-4 z-10 flex items-center gap-1.5 bg-card border border-line rounded-full shadow-card px-3 py-1.5 text-xs text-ink-muted hover:border-primary hover:text-primary transition-colors"
+      className="inline-flex min-h-11 items-center gap-1.5 bg-card border border-line rounded-full px-4 text-sm text-ink-muted hover:border-primary hover:text-primary transition-colors"
     >
       <svg
         className="w-3.5 h-3.5"

@@ -29,7 +29,7 @@ function PortfolioSite() {
         </Link>
 
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <h1 className="text-4xl font-bold text-ink">
               Portfolio Website (You are here now!)
             </h1>
@@ -77,7 +77,7 @@ function PortfolioSite() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               This site. It is a single-page React application built with
               TypeScript, Tailwind CSS, and Vite, and deployed to GitHub Pages.
@@ -101,7 +101,7 @@ function PortfolioSite() {
 
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mt-8">
           <h2 className="text-2xl font-bold text-ink mb-6">CTF Map</h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               The Play CTF Map button on the home page opens a 3D arena styled
               on the grid from Tron. You drive a small program called the Bit

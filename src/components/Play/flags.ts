@@ -2,7 +2,7 @@
 // says, and remembering which ones you've captured
 import { Vector3 } from 'three'
 import { navItems } from '../ui/navItems'
-import { cyberDiaryEntries } from '../../data/cyberDiaryEntries'
+import { diaryIndex } from '../../data/diaryIndex'
 import { FLAG_RING_RADIUS } from './constants'
 
 // Captured flags are remembered for this browser tab, so they stay cyan after
@@ -27,7 +27,7 @@ export function saveCaptured(routes: string[]) {
   }
 }
 
-const latestEntry = [...cyberDiaryEntries].sort((a, b) =>
+const latestEntry = [...diaryIndex].sort((a, b) =>
   b.date.localeCompare(a.date),
 )[0]
 
@@ -37,7 +37,7 @@ const previews: Record<string, string> = {
     "My story, the roles I'm targeting, and my experience at Datacom since 2021. CV download.",
   '/projects':
     'AppSec homelab, a secure Azure landing zone, and earlier web builds.',
-  '/diary': `${cyberDiaryEntries.length} entries. Latest: ${latestEntry.title}`,
+  '/diary': `${diaryIndex.length} entries. Latest: ${latestEntry.title}`,
   '/owasp': 'My notes on each of the 10 risks.',
   '/contact': 'Email, LinkedIn and GitHub.',
 }

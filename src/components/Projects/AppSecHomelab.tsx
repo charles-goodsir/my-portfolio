@@ -3,7 +3,7 @@ import ScreenshotFigure from '../ui/ScreenshotFigure'
 import pipelineImg from '../../assets/Homelab/HomeLabCICD1.webp'
 import terraformImg from '../../assets/Homelab/HomeLabTerraform1.webp'
 import activityLogImg from '../../assets/Homelab/HomeLabTerraform2.webp'
-import xssImg from '../../assets/Homelab/HomeLabXSS3.webp'
+import xssImg from '../../assets/Homelab/HomeLabXSS2.webp'
 import azurePipelinesImg from '../../assets/Homelab/HomeLabAzurePipelines5.webp'
 import permissionImg from '../../assets/Homelab/HomeLabAzurePipelines2.webp'
 
@@ -48,9 +48,9 @@ const images = [
   },
   {
     src: xssImg,
-    alt: 'Illustration of the product search XSS payload executing as real HTML',
-    width: 1340,
-    height: 1620,
+    alt: 'Browser alert box showing "localhost", fired by a script injected through the product search',
+    width: 1180,
+    height: 422,
     caption:
       'One of four seeded vulnerabilities - found, exploited, fixed, and re-tested',
   },
@@ -98,7 +98,7 @@ function AppSecHomelab() {
 
         {/* Project Header */}
         <div className="bg-card border border-line rounded-lg shadow-card p-8 mb-8">
-          <div className="flex items-center gap-3 mb-4">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <h1 className="text-4xl font-bold text-ink">AppSec Homelab</h1>
             <span className="inline-block bg-success/10 text-success px-2.5 py-0.5 rounded text-xs font-semibold uppercase tracking-wide">
               Complete
@@ -162,7 +162,7 @@ function AppSecHomelab() {
           <h2 className="text-2xl font-bold text-ink mb-6">
             About This Project
           </h2>
-          <div className="prose prose-lg max-w-none">
+          <div>
             <p className="text-ink-muted mb-4">
               I built this app myself and seeded it with real bug classes - SQL
               injection in two places, reflected XSS, and plaintext password

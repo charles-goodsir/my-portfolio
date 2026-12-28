@@ -29,19 +29,6 @@ export function resolveScreenshot(screenshot?: string) {
   return screenshotModules[`../assets/${screenshot}`]
 }
 
-export function formatDate(
-  isoDate: string,
-  options: Intl.DateTimeFormatOptions = {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  },
-) {
-  const [year, month, day] = isoDate.split('-').map(Number)
-  return new Date(year, month - 1, day).toLocaleDateString('en-NZ', options)
-}
-
 // Dev only: a bad path or a folder missing from the glob above hides the image
 // silently, so list every one at startup.
 if (import.meta.env.DEV) {

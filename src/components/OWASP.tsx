@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { owaspTop10, type OwaspRisk } from '../data/owaspTop10'
-import { cyberDiaryEntries } from '../data/cyberDiaryEntries'
+import { diaryIndex } from '../data/diaryIndex'
 import NotFound from './NotFound'
 import SectionHeader from './ui/SectionHeader'
 
@@ -29,7 +29,7 @@ const progressText: Record<string, string> = {
 const riskId = (risk: OwaspRisk) => risk.rank.slice(0, 3).toLowerCase()
 
 const notebookOf = (entryId: string) =>
-  cyberDiaryEntries.find((e) => e.id === entryId)?.category
+  diaryIndex.find((e) => e.id === entryId)?.category
 
 function ProgressBadge({ progress }: { progress?: OwaspRisk['progress'] }) {
   if (!progress) return null
