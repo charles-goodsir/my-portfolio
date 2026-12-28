@@ -95,13 +95,15 @@ function Home() {
           </a>
         </li>
       </ul>
-      {/* The map needs a keyboard or mouse, so no button on phones */}
-      {hasFinePointer && (
-        <Button to="/play" variant="secondary" className="mt-6">
-          Play CTF Map
-        </Button>
-      )}
-      <VisitorBadge />
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        {/* The map needs a keyboard or mouse, so no button on phones */}
+        {hasFinePointer && (
+          <Button to="/play" variant="secondary">
+            Play CTF Map
+          </Button>
+        )}
+        <VisitorBadge />
+      </div>
     </section>
   )
 }
