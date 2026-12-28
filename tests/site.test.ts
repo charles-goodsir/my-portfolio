@@ -4,6 +4,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { cyberDiaryEntries } from '../src/data/cyberDiaryEntries.ts'
+import { screenshotAlt } from '../src/data/screenshotAlt.ts'
 import { owaspTop10 } from '../src/data/owaspTop10.ts'
 import { projects } from '../src/data/projects.ts'
 import { metaFor, pathFromOldHash, paths } from '../src/pageMeta.ts'
@@ -53,6 +54,23 @@ test('every screenshot path exists and is in a folder the glob loads', () => {
       )
     }
   }
+})
+
+test('every screenshot has a description, and no description is left over', () => {
+  const shots = cyberDiaryEntries.flatMap((e) => [
+    ...(e.screenshots ?? []),
+    ...(e.labs ?? []).flatMap((l) => l.screenshots ?? []),
+  ])
+  assert.deepEqual(
+    [...new Set(shots)].filter((s) => !screenshotAlt[s]?.trim()),
+    [],
+    'add these to src/data/screenshotAlt.ts',
+  )
+  assert.deepEqual(
+    Object.keys(screenshotAlt).filter((s) => !shots.includes(s)),
+    [],
+    'remove these from src/data/screenshotAlt.ts',
+  )
 })
 
 test('every lab script is registered in scriptMap', () => {

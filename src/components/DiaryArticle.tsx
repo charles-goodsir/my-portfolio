@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import type { DiaryEntry } from '../data/cyberDiaryEntries'
 import { formatDate } from '../formatDate'
 import { resolveScreenshot, scriptMap } from './diaryAssets'
+import { screenshotAlt } from '../data/screenshotAlt'
 
 interface DiaryArticleProps {
   entry: DiaryEntry
@@ -46,7 +47,7 @@ function FeaturedFile({
 }
 
 /** Opens the full-size image in a new tab, where a phone can pinch to zoom. */
-function Screenshot({ path, alt }: { path: string; alt: string }) {
+function Screenshot({ path }: { path: string }) {
   const src = resolveScreenshot(path)
   if (!src) return null
   return (
@@ -58,7 +59,7 @@ function Screenshot({ path, alt }: { path: string; alt: string }) {
     >
       <img
         src={src}
-        alt={`${alt} (opens full size)`}
+        alt={`${screenshotAlt[path]} (opens full size)`}
         loading="lazy"
         decoding="async"
         className="h-auto w-full rounded border border-line"
@@ -139,12 +140,8 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
 
         {entry.screenshots && entry.screenshots.length > 0 && (
           <div className="space-y-3">
-            {entry.screenshots.map((screenshot, index, all) => (
-              <Screenshot
-                key={screenshot}
-                path={screenshot}
-                alt={`Screenshot ${index + 1} of ${all.length} for “${entry.title}”`}
-              />
+            {entry.screenshots.map((screenshot) => (
+              <Screenshot key={screenshot} path={screenshot} />
             ))}
           </div>
         )}
@@ -189,12 +186,8 @@ function DiaryArticle({ entry }: DiaryArticleProps) {
                         Screenshot
                       </p>
                       <div className="space-y-3">
-                        {lab.screenshots.map((shot, shotIndex, all) => (
-                          <Screenshot
-                            key={shot}
-                            path={shot}
-                            alt={`Screenshot ${shotIndex + 1} of ${all.length} for ${lab.title}`}
-                          />
+                        {lab.screenshots.map((shot) => (
+                          <Screenshot key={shot} path={shot} />
                         ))}
                       </div>
                     </div>
