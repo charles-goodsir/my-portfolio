@@ -6,7 +6,7 @@ import About from './components/About'
 import Projects from './components/Project'
 import Contact from './components/Contact'
 import CyberDiary from './components/CyberDiary'
-import DiaryEntry from './components/DiaryEntry'
+import DiaryEntryPage from './components/DiaryEntryPage'
 import OwaspTop10 from './components/OWASP'
 import VisitorMap from './components/VisitorMap'
 import VisitorRiskAssessment from './components/VisitorRiskAssessment'
@@ -58,7 +58,7 @@ function App() {
         <Route path="projects/news-dashboard" element={<NewsDashboard />} />
         <Route path="projects/portfolio" element={<PortfolioSite />} />
         <Route path="diary" element={<CyberDiary />} />
-        <Route path="diary/:entryId" element={<DiaryEntry />} />
+        <Route path="diary/:entryId" element={<DiaryEntryPage />} />
         <Route path="owasp" element={<OwaspTop10 />} />
         <Route path="owasp/:riskId" element={<OwaspTop10 />} />
         <Route path="visitors" element={<VisitorMap />} />

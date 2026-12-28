@@ -41,9 +41,6 @@ export interface DiaryEntry {
   screenshots?: string[]
 }
 
-/** Projects Claude built end to end; kept off the Lab Notes shelf and the home page. */
-export const claudeProjects = new Set(['Personal Ops Platform', 'GRC Lite'])
-
 /**
  * Add new posts at the top of this array (newest first).
  * Keep dates as YYYY-MM-DD so sorting stays correct.

@@ -1,14 +1,14 @@
 import { Link } from 'react-router'
 import Me from '../assets/MyPic/me.webp'
-import { claudeProjects, cyberDiaryEntries } from '../data/cyberDiaryEntries'
-import { projects } from '../data/projects'
+import { diaryIndex } from '../data/diaryIndex'
+import { claudeProjects, projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 import Button from './ui/Button'
 import VisitorBadge from './ui/VisitorBadge'
 import { hasFinePointer } from './Play/device'
 
 // The data file is newest first; skip the projects Claude built.
-const latest = cyberDiaryEntries.find((e) => !claudeProjects.has(e.category))!
+const latest = diaryIndex.find((e) => !claudeProjects.has(e.category))!
 const featured = projects.slice(0, 3)
 
 const linkClass = 'text-primary hover:underline underline-offset-2'

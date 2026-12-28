@@ -1,6 +1,6 @@
 // Title and description for every page, plus the list of pages to pre-render.
 // Used in the browser (App.tsx) and at build time (prerender.tsx).
-import { cyberDiaryEntries } from './data/cyberDiaryEntries.ts'
+import { diaryIndex } from './data/diaryIndex.ts'
 import { owaspTop10 } from './data/owaspTop10.ts'
 import { projects } from './data/projects.ts'
 
@@ -67,10 +67,10 @@ for (const p of projects)
     title: p.title,
     description: shorten([p.summary, p.result].filter(Boolean).join(' ')),
   }
-for (const e of cyberDiaryEntries)
+for (const e of diaryIndex)
   pages[`/diary/${e.id}`] = {
     title: e.title,
-    description: shorten(e.body[0] ?? e.workedOn[0]),
+    description: shorten(e.summary),
   }
 for (const r of owaspTop10)
   pages[`/owasp/${r.rank.slice(0, 3).toLowerCase()}`] = {

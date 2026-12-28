@@ -1,15 +1,16 @@
 import { Link, useSearchParams } from 'react-router'
-import { claudeProjects, cyberDiaryEntries } from '../data/cyberDiaryEntries'
-import { formatDate } from './diaryAssets'
+import { diaryIndex } from '../data/diaryIndex'
+import { claudeProjects } from '../data/projects'
+import { formatDate } from '../formatDate'
 import SectionHeader from './ui/SectionHeader'
 
 // One notebook per project, ordered by latest entry; the data file is newest first.
-const notebooks = [
-  ...new Set(cyberDiaryEntries.map((entry) => entry.category)),
-].map((name) => ({
-  name,
-  entries: cyberDiaryEntries.filter((entry) => entry.category === name),
-}))
+const notebooks = [...new Set(diaryIndex.map((entry) => entry.category))].map(
+  (name) => ({
+    name,
+    entries: diaryIndex.filter((entry) => entry.category === name),
+  }),
+)
 
 type IndexedNotebook = (typeof notebooks)[number] & { i: number }
 
@@ -165,7 +166,7 @@ function CyberDiary() {
                     )}
                   </p>
                   <p className="text-sm text-ink-muted mt-1.5 line-clamp-2">
-                    {entry.body.at(-1) ?? entry.workedOn[0]}
+                    {entry.summary}
                   </p>
                 </li>
               ))}

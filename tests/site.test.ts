@@ -2,7 +2,7 @@
 // Run: npm test  (Node 24's built-in runner; it strips the TS types itself)
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { cyberDiaryEntries } from '../src/data/cyberDiaryEntries.ts'
 import { owaspTop10 } from '../src/data/owaspTop10.ts'
 import { projects } from '../src/data/projects.ts'
@@ -144,4 +144,23 @@ test('old #/ links map to a path on this site', () => {
       new URL(pathFromOldHash(hash)!, 'https://charlesgoodsir.com').origin,
       'https://charlesgoodsir.com',
     )
+})
+
+test('only the article chunk imports the full diary entries', () => {
+  // Anything else would put every entry back in the bundle all visitors load.
+  const allowed = [
+    'components/DiaryArticle.tsx',
+    'components/DiaryEntry.tsx',
+    'components/diaryAssets.ts',
+    'data/diaryIndex.ts',
+    'prerender.tsx',
+  ]
+  const files = readdirSync(new URL('../src/', import.meta.url), {
+    recursive: true,
+    encoding: 'utf8',
+  }).filter((f) => /\.tsx?$/.test(f))
+  const importers = files.filter((f) =>
+    /from '.*\/cyberDiaryEntries(\.ts)?'/.test(read(`src/${f}`)),
+  )
+  assert.deepEqual(importers.sort(), allowed)
 })
