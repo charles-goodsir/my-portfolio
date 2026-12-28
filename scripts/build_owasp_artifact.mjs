@@ -42,7 +42,7 @@ const risk = (r) => {
     .map((l) => {
       const e = entries.get(l.entryId)
       if (!e) return ''
-      return `<a class="logged__item" href="${SITE}/#/diary/${esc(e.id)}">
+      return `<a class="logged__item" href="${SITE}/diary/${esc(e.id)}">
                 <b>${esc(e.title)}</b>
                 <span>Lab Notes &middot; ${fmtDate(e.date)}${e.milestone ? ' &middot; milestone' : ''}</span>
               </a>`
@@ -236,7 +236,7 @@ const html = `<title>Learning the OWASP Top 10</title>
     <p class="meta">
       Source: OWASP Top 10 (2025)<br>
       Maintained by Charles Goodsir &middot; updated ${updated}<br>
-      <a href="${SITE}/#/owasp">charlesgoodsir.com</a>
+      <a href="${SITE}/owasp">charlesgoodsir.com</a>
     </p>
   </header>
 
@@ -264,7 +264,7 @@ const html = `<title>Learning the OWASP Top 10</title>
   <footer class="foot">
     Rankings and category names follow the OWASP Top 10 (2025).
     Progress notes are my own and change as the work does.<br>
-    Full write-ups live in the <a href="${SITE}/#/diary">Lab Notes</a>.
+    Full write-ups live in the <a href="${SITE}/diary">Lab Notes</a>.
   </footer>
 </div>
 `

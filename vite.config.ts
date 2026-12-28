@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -15,20 +14,9 @@ function contentSecurityPolicy(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        // Allow each inline <script> (the GitHub Pages redirect shim) by the
-        // hash of its exact contents, worked out on every build. Editing the
-        // shim just produces a new hash, it can't silently break the site
-        const inlineScripts = html.matchAll(
-          /<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g,
-        )
-        const hashes = [...inlineScripts].map(
-          ([, body]) =>
-            `'sha256-${createHash('sha256').update(body).digest('base64')}'`,
-        )
-
         const policy = [
           "default-src 'self'",
-          `script-src 'self' ${hashes.join(' ')}`,
+          "script-src 'self'", // no inline scripts, so none are allowed
           // React and drei's 3D labels set some styles inline
           "style-src 'self' 'unsafe-inline'",
           // Vite inlines small images as data: URLs

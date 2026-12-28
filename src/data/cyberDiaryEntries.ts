@@ -2487,11 +2487,11 @@ k.shah,IT lead,Left 2026-02-27,Enabled,2026-03-02,Yes`,
     links: [
       {
         label: 'Live on the site',
-        url: 'https://charlesgoodsir.com/#/visitors',
+        url: 'https://charlesgoodsir.com/visitors',
       },
       {
         label: 'Risk assessment for this feature',
-        url: 'https://charlesgoodsir.com/#/visitors/risk-assessment',
+        url: 'https://charlesgoodsir.com/visitors/risk-assessment',
       },
     ],
   },

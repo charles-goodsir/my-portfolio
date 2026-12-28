@@ -5,6 +5,8 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { cyberDiaryEntries } from '../src/data/cyberDiaryEntries.ts'
 import { owaspTop10 } from '../src/data/owaspTop10.ts'
+import { projects } from '../src/data/projects.ts'
+import { metaFor, pathFromOldHash, paths } from '../src/pageMeta.ts'
 
 const read = (path: string) =>
   readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
@@ -118,4 +120,28 @@ test('every nav page has a route, and a flag shape and hologram in the CTF map',
       `${to} has no hologram text in Play/flags.ts`,
     )
   }
+})
+
+test('every fixed route has page metadata, so it gets pre-rendered', () => {
+  const app = read('src/App.tsx')
+  const routes = [...app.matchAll(/path="([^":*]+)"/g)].map((m) => `/${m[1]}`)
+  assert.ok(routes.length > 10, 'no routes found')
+  for (const path of routes.filter((r) => r !== '/experience'))
+    assert.ok(paths.includes(path), `${path} is missing from pageMeta.ts`)
+  for (const p of projects)
+    assert.ok(routes.includes(`/projects/${p.id}`), `${p.id} has no route`)
+  assert.equal(metaFor('/nope'), undefined)
+  assert.equal(metaFor('/constructor'), undefined)
+  assert.equal(metaFor('/projects/')?.title, 'Projects · Charles Goodsir')
+})
+
+test('old #/ links map to a path on this site', () => {
+  assert.equal(pathFromOldHash('#/diary?project=GRC'), '/diary?project=GRC')
+  assert.equal(pathFromOldHash('#/'), '/')
+  assert.equal(pathFromOldHash('#main'), undefined)
+  for (const hash of ['#//evil.com', '#/\\evil.com', '#/\\/evil.com'])
+    assert.equal(
+      new URL(pathFromOldHash(hash)!, 'https://charlesgoodsir.com').origin,
+      'https://charlesgoodsir.com',
+    )
 })

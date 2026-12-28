@@ -74,6 +74,11 @@ body {
   border-radius: 2px;
 }
 
+/* Focus lands on <main> after a page change; a ring around it all is noise. */
+main:focus-visible {
+  outline: none;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
