@@ -346,8 +346,6 @@ export const screenshotAlt: Record<string, string> = {
     'Alert box showing "localhost", fired by the injected script.',
   'Homelab/HomeLabXSSFix1.webp':
     'The app after the fix: the same payload is shown as plain text.',
-  'Homelab/HomeLabXSS3.webp':
-    'The app before the fix, showing a broken image after a search, with a red note saying the injected markup ran as real HTML.',
   'Homelab/SQLiHomeLabProductFix.webp':
     'Terminal: a normal product search for "lap" returns the laptop stand.',
   'Homelab/HomeLabProductFix2.webp':

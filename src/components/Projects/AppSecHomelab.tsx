@@ -3,7 +3,7 @@ import ScreenshotFigure from '../ui/ScreenshotFigure'
 import pipelineImg from '../../assets/Homelab/HomeLabCICD1.webp'
 import terraformImg from '../../assets/Homelab/HomeLabTerraform1.webp'
 import activityLogImg from '../../assets/Homelab/HomeLabTerraform2.webp'
-import xssImg from '../../assets/Homelab/HomeLabXSS3.webp'
+import xssImg from '../../assets/Homelab/HomeLabXSS2.webp'
 import azurePipelinesImg from '../../assets/Homelab/HomeLabAzurePipelines5.webp'
 import permissionImg from '../../assets/Homelab/HomeLabAzurePipelines2.webp'
 
@@ -48,9 +48,9 @@ const images = [
   },
   {
     src: xssImg,
-    alt: 'Illustration of the product search XSS payload executing as real HTML',
-    width: 1340,
-    height: 1620,
+    alt: 'Browser alert box showing "localhost", fired by a script injected through the product search',
+    width: 1180,
+    height: 422,
     caption:
       'One of four seeded vulnerabilities - found, exploited, fixed, and re-tested',
   },
